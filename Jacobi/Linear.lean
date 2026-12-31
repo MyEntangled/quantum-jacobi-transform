@@ -6,10 +6,10 @@ import Jacobi.Lower
 # Corollary 2 (b): the circuit with the Fourier transform of linear size
 
 Corollary 2 (b) rests on a circuit for the Fourier transform on `m` qubits with `O(m + log³(m/ε))` operations, such as
-the circuit of Mele, Eisert and Bittel [MEB26]. We state this property as `LinearFourier`, and here we prove Corollary
-2 (b) from it (`LinearFourier.operation_count`). We also proved `LinearFourier` in Lean, from the Lean proof of the
-circuit without measurements of [MEB26b]. That proof is not in this repository, because it includes files of Mele,
-Eisert and Bittel, whose publication needs their permission (see README.md).
+the circuit of Mele, Eisert and Bittel [MEB26, MEB26b]. In our proof, we assume their result, in the form of the
+property `LinearFourier`, and here we prove Corollary 2 (b) from it (`LinearFourier.operation_count`). The repository
+of Mele, Eisert and Bittel is https://github.com/AntMele/linear-qft, and the references [MEB26] and [MEB26b] are at
+the end of README.md.
 
 The proof follows the manuscript (Appendix E), with one change: we replace each inverse Fourier transform by three
 Fourier transforms, since `F³ = F†` (`fourier_cube`). The manuscript uses a Fourier transform followed by the map
@@ -453,8 +453,8 @@ variable {α β : ℝ}
 
 /-- **The Fourier transform of linear size**, as in Ref. [MEB26]: the Fourier transform on `m` qubits has a circuit with
 `O(m + log³(m/ε))` operations and the error `ε` in diamond norm. The circuit may contain measurements, and later gates
-may depend on their outcomes. The ancillas start in `|0⟩`, and they are discarded at the end. Our Lean proof of this
-property is not in this repository (see the header of this file). -/
+may depend on their outcomes. The ancillas start in `|0⟩`, and they are discarded at the end. We assume this property,
+which follows from the result of Mele, Eisert and Bittel (see the header of this file). -/
 def LinearFourier : Prop :=
   ∃ K : ℝ, ∀ m : ℕ, 1 ≤ m → ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
     ∃ (κ : Type) (_ : Fintype κ) (_ : DecidableEq κ) (l : List (Step (Fin m ⊕ κ))),

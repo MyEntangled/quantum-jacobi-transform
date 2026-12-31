@@ -2,7 +2,7 @@
 
 This repository contains Lean 4 proofs of the main results of the manuscript. All files compile without errors and without `sorry`. Each main theorem depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-For Corollary 2 (b), we need a Fourier transform of linear size, such as the one of Antonio Anna Mele, Jens Eisert and Lennart Bittel [MEB26, MEB26b]. In this repository, we prove Corollary 2 (b) from a stated property of such a Fourier transform (`LinearFourier`), which is a hypothesis of the Lean theorem. We also proved this property in Lean, from the Lean proof of Mele, Eisert and Bittel (https://github.com/AntMele/linear-qft), which we ported to Lean 4.37.1. That proof is not in this repository yet, because it includes files of Mele, Eisert and Bittel, whose publication needs their permission. We explain this in the section "The Fourier transform of linear size" below.
+For Corollary 2 (b), we need a Fourier transform of linear size, such as the one of Antonio Anna Mele, Jens Eisert and Lennart Bittel [MEB26, MEB26b]. In our proof, we assume their result, in the form of the property `LinearFourier`, which is a hypothesis of the Lean theorem for Corollary 2 (b). Their repository is https://github.com/AntMele/linear-qft.
 
 The folder `blueprint` contains a blueprint of our Lean proof, made with leanblueprint (https://github.com/PatrickMassot/leanblueprint). It has a PDF version (`blueprint/print/print.pdf`) and a web version (`blueprint/web/index.html`) with a dependency graph.
 
@@ -40,7 +40,7 @@ The versions are Lean 4.37.1 and Mathlib v4.37.1. The first build compiles the 9
 
 ## What is not verified
 
-* **The property `LinearFourier`** of the Fourier transform of linear size is a hypothesis of Corollary 2 (b) in this repository. See the last section.
+* **The result of Mele, Eisert and Bittel** on the Fourier transform of linear size is assumed. In Lean, it is the property `LinearFourier`, which is a hypothesis of Corollary 2 (b). We describe this property in the section "How the statements are formalized".
 * **The numbers in Table 2 of Section 3.3** (the values of `Λ_N` and the numbers `M` for seven targets) come from a numerical calculation, which is not part of the Lean proofs. Theorem 6 itself is proved as stated, with its hypothesis on `Λ_N`.
 * **The last sentence of Theorem 1**, "The classical computation in advance takes poly(n, log 1/ε) bit operations", is not formalized. The Lean theorem states only that the circuit exists, and not what it costs to compute its description. A formal statement would need a model of computation with the real parameters α and β.
 
@@ -146,12 +146,6 @@ The folder `blueprint` follows the layout of leanblueprint (https://github.com/P
 * `blueprint/deps/` contains the Lean program and the scripts that compute the dependency graph from the Lean proofs. In its `README.md`, we explain how to compute the graph again.
 
 With leanblueprint installed (`pip install leanblueprint`, which needs Graphviz), run `leanblueprint pdf` and `leanblueprint web` in the folder of this repository, and then `python3 blueprint/deps/make_docs.py` for the pages with the Lean source. Without the command `leanblueprint`, run `latexmk -output-directory=../print` and `plastex -c plastex.cfg web.tex` in `blueprint/src`.
-
-## The Fourier transform of linear size
-
-In the manuscript, Corollary 2 (b) uses the Fourier transform of linear size of Mele, Eisert and Bittel [MEB26, MEB26b]. In this repository, the Lean theorems `LinearFourier.operation_count` and `LinearFourier.operation_count_fixed` take the property `LinearFourier` of this Fourier transform as a hypothesis.
-
-Mele, Eisert and Bittel proved their Fourier transform without measurements in Lean (https://github.com/AntMele/linear-qft, for Lean 4.24.0). We ported the 657 files of their proof that we need to Lean 4.37.1, and we proved the property `LinearFourier` from their theorem `UnitaryQFT.Preprocessing.Generate.uniform`. With these files, Corollary 2 (b) holds without any hypothesis, and its proof depends only on the three standard axioms. Their repository has no license for these files (only nine files from CSLib Frontier are under the Apache License 2.0). So these files are not in this repository yet: their publication needs the permission of Mele, Eisert and Bittel.
 
 ## References
 

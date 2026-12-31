@@ -1,6 +1,6 @@
 \chapter{Gate counts and the lower bound}\label{chap:counts}
 
-This chapter proves Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, it uses the Fourier transform without measurements of Mele, Eisert and Bittel~\cite{MEB26b}, whose Lean proof is not in this repository yet.
+In this chapter, we prove Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, we assume the result of Mele, Eisert and Bittel on the Fourier transform without measurements~\cite{MEB26b}.
 
 \section{The truncated Fourier transform}
 
@@ -84,13 +84,11 @@ There is a constant $C$ such that for all $n\ge1$, all $k$ and all $\eps\ge2^{-k
 \end{theorem}
 
 \begin{proof}
-See Ref.~\cite{MEB26b}. Mele, Eisert and Bittel also proved this theorem in Lean, as the theorem \Lean{UnitaryQFT.Preprocessing.Generate.uniform} in their repository.
+See Ref.~\cite{MEB26b}. In our proof, we assume this theorem.
 \end{proof}
 
 \begin{remark}
-This theorem and its proof are the work of Antonio Anna Mele, Jens Eisert and Lennart Bittel~\cite{MEB26b}. Their Lean proof is in the folder \Lean{measurement-free/lean/UnitaryQFT} of the repository \url{https://github.com/AntMele/linear-qft}, and its files import the folder \Lean{adaptive/LinearQFT}. It is written for Lean 4.24.0. We ported the 657 files that this theorem needs to Lean 4.37.1, and with them, we also proved Lemmas~\ref{lem:joint} and~\ref{lem:meb-linear} in Lean. With these files, the proof of Corollary~\ref{cor:gates-b} depends only on the three standard axioms.
-
-Their repository has no license for these files (only nine files from CSLib Frontier are under the Apache License 2.0). So the ported files are not in this repository yet: their publication needs the permission of Mele, Eisert and Bittel. For this reason, this theorem, the next two lemmas and Corollary~\ref{cor:gates-b} have no Lean declarations here.
+This theorem and its proof are the work of Antonio Anna Mele, Jens Eisert and Lennart Bittel~\cite{MEB26b}. Their repository is \url{https://github.com/AntMele/linear-qft}. Since we assume the theorem, it has no Lean declaration here. The same holds for the next two lemmas, in which we derive the property of Definition~\ref{def:linear} from the theorem, and for Corollary~\ref{cor:gates-b}.
 \end{remark}
 
 \begin{lemma}[From the gates of Mele, Eisert and Bittel to our circuits]\label{lem:joint}

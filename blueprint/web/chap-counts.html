@@ -157,11 +157,11 @@
 <div class="main-text">
 <h1 id="chap:counts">6 Gate counts and the lower bound</h1>
 
-<p>This chapter proves Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, it uses the Fourier transform without measurements of Mele, Eisert and Bittel&#160;<span class="cite">
+<p>In this chapter, we prove Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, we assume the result of Mele, Eisert and Bittel on the Fourier transform without measurements&#160;<span class="cite">
 	[
 	<a href="chap-product.html#MEB26b" >4</a>
 	]
-</span>, whose Lean proof is not in this repository yet. </p>
+</span>. </p>
 <h1 id="a0000000021">6.1 The truncated Fourier transform</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:trunc">
   <div class="definition_thmheading">
@@ -708,7 +708,7 @@
 	[
 	<a href="chap-product.html#MEB26b" >4</a>
 	]
-</span>. Mele, Eisert and Bittel also proved this theorem in Lean, as the theorem <span class="ttfamily">UnitaryQFT.Preprocessing.Generate.uniform</span> in their repository. </p>
+</span>. In our proof, we assume this theorem. </p>
 
   </div>
 </div>
@@ -733,8 +733,7 @@
 	[
 	<a href="chap-product.html#MEB26b" >4</a>
 	]
-</span>. Their Lean proof is in the folder <span class="ttfamily">measurement-free/lean/UnitaryQFT</span> of the repository <a href="https://github.com/AntMele/linear-qft">https://github.com/AntMele/linear-qft</a>, and its files import the folder <span class="ttfamily">adaptive/LinearQFT</span>. It is written for Lean 4.24.0. We ported the 657 files that this theorem needs to Lean 4.37.1, and with them, we also proved Lemmas&#160;<a href="chap-counts.html#lem:joint">6.8</a> and&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a> in Lean. With these files, the proof of Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a> depends only on the three standard axioms. </p>
-<p>Their repository has no license for these files (only nine files from CSLib Frontier are under the Apache License 2.0). So the ported files are not in this repository yet: their publication needs the permission of Mele, Eisert and Bittel. For this reason, this theorem, the next two lemmas and Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a> have no Lean declarations here. </p>
+</span>. Their repository is <a href="https://github.com/AntMele/linear-qft">https://github.com/AntMele/linear-qft</a>. Since we assume the theorem, it has no Lean declaration here. The same holds for the next two lemmas, in which we derive the property of Definition&#160;<a href="chap-counts.html#def:linear">6.4</a> from the theorem, and for Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a>. </p>
 
   </div>
 </div>
