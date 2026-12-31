@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>One Fourier transform and a remainder</title>
+<link rel="next" href="chap-circuit.html" title="The circuit" />
+<link rel="prev" href="chap-signal.html" title="A Jacobi polynomial is a wave" />
+<link rel="up" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:remainder">4 One Fourier transform and a remainder</h1>
+
+<p>This chapter follows Section 3.2 and Appendices B and C of the manuscript. It splits the Jacobi transform into a main part, which consists of waves with a phase that is a product, and a remainder. It proves the bound on the remainder (Theorem 5). </p>
+<h1 id="a0000000014">4.1 The main part</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:main-part">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.1</span>
+    <span class="definition_thmtitle">The main part and the remainder</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#def:main-part">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:numbers">Definition 2.2</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.a" class="lean_decl">Jacobi.a</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.b" class="lean_decl">Jacobi.b</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.L" class="lean_decl">Jacobi.L</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.R" class="lean_decl">Jacobi.R</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.ℓ" class="lean_decl">Jacobi.ℓ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(a_k=(N-k)/\nu \) and \(b_j=\pi \rho \, (j+\frac12)/N-\chi \). The main part is the matrix </p>
+<div class="displaymath" id="a0000000062">
+  \[ L_{kj}=\sqrt{\frac2N}\; \cos \Big(\frac{\pi k(j+\frac12)}N+a_kb_j\Big)\quad (k\ge 1),\qquad L_{0j}=\frac1{\sqrt N}\cos (a_0b_j), \]
+</div>
+<p> and the remainder is \(R=V-L\). The distance of the label \(j\) from the nearer end is \(\ell _j=\min (j+1,N-j)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:phase-node">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.2</span>
+    <span class="lemma_thmtitle">The phase is a product</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:phase-node">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-signal.html#def:argF">Definition 3.10</a></li>
+          
+          <li><a href="chap-setting.html#lem:gauss">Lemma 2.6</a></li>
+          
+          <li><a href="chap-signal.html#lem:argF">Lemma 3.11</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-a">Theorem 3.8</a></li>
+          
+          <li><a href="chap-signal.html#lem:monotone">Lemma 3.12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.phase_node" class="lean_decl">Jacobi.phase_node</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). For every degree \(k\) and every node \(j\), </p>
+<div class="displaymath" id="a0000000064">
+  \[ \nu _k\, \theta _j-\chi =\frac{\pi k(j+\frac12)}N+a_k\, b_j-\frac{\nu _k}\nu \, \arg F_N(\theta _j). \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We solve the equation of Theorem&#160;<a href="chap-signal.html#thm:signal-b">3.13</a> for \(\theta _j\) and insert the result. </p>
+
+  </div>
+</div>
+<h1 id="a0000000015">4.2 Bounds on the signal and on the nodes</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:fixed-function">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.3</span>
+    <span class="lemma_thmtitle">The fixed function; part of Lemma 8 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:fixed-function">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-signal.html#def:A">Definition 3.2</a></li>
+          
+          <li><a href="chap-signal.html#def:path">Definition 3.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.bd" class="lean_decl">Jacobi.bd</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.norm_A_even_le" class="lean_decl">Jacobi.norm_A_even_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(0{\lt}\theta {\lt}\pi \), let \(Q\) be a natural number with \(|\alpha |,|\beta |\le Q\), and let \(\mathrm{bd}(\theta ,v)=2\big(1+v^2/\sin \theta \big)\). Then for all real \(v\), </p>
+<div class="displaymath" id="a0000000066">
+  \[ \big|A(v,\theta )+A(-v,\theta )-2\big|\le 2\, (4Q+2)^2\; \frac{v^2}{\sin \theta }\; \mathrm{bd}(\theta ,v)^{2Q}. \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The function \(v\mapsto A(v,\theta )\) is smooth, and \(A(0,\theta )=1\). The even part has no linear term, so the bound follows from a bound on the second derivative, which we obtain from the derivatives of the factors \(B_{\pm 1}\) and \(r\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:signal-close">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.4</span>
+    <span class="lemma_thmtitle">The signal is close to one; Lemma 9 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:signal-close">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-signal.html#def:F">Definition 3.3</a></li>
+          
+          <li><a href="chap-remainder.html#lem:fixed-function">Lemma 4.3</a></li>
+          
+          <li><a href="chap-signal.html#lem:wronskian">Lemma 3.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.g" class="lean_decl">Jacobi.g</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_F_bound" class="lean_decl">Jacobi.exists_F_bound</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_g_bound" class="lean_decl">Jacobi.exists_g_bound</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_F_sub_one" class="lean_decl">Jacobi.exists_F_sub_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) and \(\delta {\gt}0\). There are constants \(C{\gt}0\) and \(K\) such that </p>
+<div class="displaymath" id="a0000000068">
+  \[ \big|F_k(\theta )-1\big|\le \frac C{k\sin \theta } \]
+</div>
+<p> for all \(k\ge K\) and all \(0{\lt}\theta {\lt}\pi \) with \(k\sin \theta \ge \delta \). The Lean proof first compares \(F_k\) with the number \(g_k\) that we obtain when we replace \(A\) by one, and then shows \(|g_k-1|\le C/k\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We write the integral of Definition&#160;<a href="chap-signal.html#def:F">3.3</a> with the even part of \(A\), and we apply Lemma&#160;<a href="chap-remainder.html#lem:fixed-function">4.3</a>. The bell \((1+v^2)^{-\nu _k-1/2}\) has a width of order \(1/\sqrt k\), so the error is of the order of \(1/(k\sin \theta )\). The constant \(g_k\) is a ratio of Gamma functions, and it tends to one. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:argF-small">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.5</span>
+    <span class="lemma_thmtitle">The branch away from the ends</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:argF-small">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-signal.html#def:argF">Definition 3.10</a></li>
+          
+          <li><a href="chap-remainder.html#lem:signal-close">Lemma 4.4</a></li>
+          
+          <li><a href="chap-signal.html#lem:argF">Lemma 3.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_argF_bound" class="lean_decl">Jacobi.exists_argF_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There is a constant \(C\ge 1\) such that for all \(N\) and all \(0{\lt}\theta {\lt}\pi \) with \(N\sin \theta \ge C\), </p>
+<div class="displaymath" id="a0000000070">
+  \[ \big|\arg F_N(\theta )\big|{\lt}\frac\pi 2,\qquad \big|\arg F_N(\theta )\big|\le \frac C{N\sin \theta },\qquad \big|F_N(\theta )-1\big|\le \frac C{N\sin \theta }. \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> This follows from Lemma&#160;<a href="chap-remainder.html#lem:signal-close">4.4</a>, because the branch is continuous and the real part of \(F_N\) stays positive in the region \(N\sin \theta \ge C\), which is connected. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:node-ge">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.6</span>
+    <span class="lemma_thmtitle">The first and the last node</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:node-ge">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:nodes">Definition 2.5</a></li>
+          
+          <li><a href="chap-setting.html#lem:gauss">Lemma 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.μ" class="lean_decl">Jacobi.μ</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_node_ge" class="lean_decl">Jacobi.exists_node_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There is a constant \(c{\gt}0\) such that \(N\theta _j\ge c\) and \(N(\pi -\theta _j)\ge c\) for all \(N\) and all nodes \(j\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Near \(x=1\), the polynomial \(P_N\) changes by at most a factor \(e^{\mu _Nu}-1\) of its value at \(1\), where \(\mu _N=N(N+\alpha +\beta +1)/(2(\alpha +1))\). So a zero \(\cos \theta \) satisfies \(\mu _N\theta ^2\ge 1\). The other end follows from the symmetry \(w_{\alpha \beta }(-x)=w_{\beta \alpha }(x)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:positions">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.7</span>
+    <span class="lemma_thmtitle">Positions; Lemma 10 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:positions">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-signal.html#def:argF">Definition 3.10</a></li>
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:argF-small">Lemma 4.5</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-a">Theorem 3.8</a></li>
+          
+          <li><a href="chap-signal.html#lem:monotone">Lemma 3.12</a></li>
+          
+          <li><a href="chap-remainder.html#lem:node-ge">Lemma 4.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_argF_node_bound" class="lean_decl">Jacobi.exists_argF_node_bound</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_sin_node" class="lean_decl">Jacobi.exists_sin_node</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There are constants \(c,C{\gt}0\) such that for all \(N\) and all nodes \(j\), </p>
+<div class="displaymath" id="a0000000073">
+  \[ \big|\arg F_N(\theta _j)\big|\le C\qquad \text{and}\qquad c\, \ell _j\le N\sin \theta _j\le C\, \ell _j . \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem&#160;<a href="chap-signal.html#thm:signal-b">3.13</a>, \(\arg F_N(\theta _j)=\pi (j+\frac12)+\chi -\nu \theta _j\). If \(N\sin \theta _j\) is large, then Lemma&#160;<a href="chap-remainder.html#lem:argF-small">4.5</a> bounds the branch. Otherwise, the node lies near an end, and the formula bounds the branch, because both terms \(\pi (j+\frac12)\) and \(\nu \theta _j\) are then bounded, or the same holds for \(N-j\) and \(\nu (\pi -\theta _j)\). The bounds on \(N\sin \theta _j\) follow from the same formula. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:small-S">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.8</span>
+    <span class="lemma_thmtitle">Small products of degree and angle</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:small-S">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-signal.html#def:S">Definition 3.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:signal-close">Lemma 4.4</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-a">Theorem 3.8</a></li>
+          
+          <li><a href="chap-remainder.html#lem:node-ge">Lemma 4.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_S_bound" class="lean_decl">Jacobi.exists_S_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) and \(T{\gt}0\). There is a constant \(C{\gt}0\) such that for all \(k\) and all \(0{\lt}\theta {\lt}\pi \) with \((k+1)\sin \theta \le T\), </p>
+<div class="displaymath" id="a0000000075">
+  \[ \big|S_k(\theta )\big|\le C\Big(\big((k+1)\sin \theta \big)^{\alpha +\frac12}+\big((k+1)\sin \theta \big)^{\beta +\frac12}\Big). \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Near the end \(\theta =0\), the polynomial is close to its value at \(x=1\), which is at most \(C(k+1)^{\alpha +1/2}\) for the orthonormal polynomial, and the factor in front of \(p_k\) is of the order of \(\theta ^{\alpha +1/2}\). The other end is the same with \(\beta \). </p>
+
+  </div>
+</div>
+<h1 id="a0000000016">4.3 The bound on the remainder</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:large">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.9</span>
+    <span class="lemma_thmtitle">The remainder for large products</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:large">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:positions">Lemma 4.7</a></li>
+          
+          <li><a href="chap-remainder.html#lem:phase-node">Lemma 4.2</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-c">Theorem 3.15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_large_bound" class="lean_decl">Jacobi.exists_large_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There are constants \(T\ge 1\) and \(C{\gt}0\) such that for all \(N\) and all \(k,j\) with \(t=(k+1)\ell _j/N\ge T\), </p>
+<div class="displaymath" id="a0000000077">
+  \[ \big|V_{kj}-L_{kj}\big|\le \frac C{\sqrt N\, t}. \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem&#160;<a href="chap-signal.html#thm:signal-c">3.15</a> and Theorem&#160;<a href="chap-signal.html#thm:signal-a">3.8</a>, \(V_{kj}\) is the real part of \(\sqrt{2/\nu }\, |F_N(\theta _j)|\, e^{\mathrm{i}(\nu _k\theta _j-\chi )}F_k(\theta _j)\). Lemma&#160;<a href="chap-remainder.html#lem:phase-node">4.2</a> gives the phase, and Lemmas&#160;<a href="chap-remainder.html#lem:signal-close">4.4</a>, <a href="chap-remainder.html#lem:argF-small">4.5</a> and&#160;<a href="chap-remainder.html#lem:positions">4.7</a> bound the differences from \(L_{kj}\) by \(C/(\sqrt N\, t)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:small">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.10</span>
+    <span class="lemma_thmtitle">The entries for small products</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#lem:small">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:positions">Lemma 4.7</a></li>
+          
+          <li><a href="chap-remainder.html#lem:small-S">Lemma 4.8</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-c">Theorem 3.15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_small_bound" class="lean_decl">Jacobi.exists_small_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) and \(T{\gt}0\). There are constants \(C{\gt}0\) and \(K\) such that for all \(N\ge K\) and all \(k,j\) with \(t=(k+1)\ell _j/N\le T\), </p>
+<div class="displaymath" id="a0000000079">
+  \[ |V_{kj}|\le \frac C{\sqrt N}\big(t^{\alpha +\frac12}+t^{\beta +\frac12}\big). \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem&#160;<a href="chap-signal.html#thm:signal-c">3.15</a>, Lemma&#160;<a href="chap-remainder.html#lem:small-S">4.8</a>, and the bounds of Lemma&#160;<a href="chap-remainder.html#lem:positions">4.7</a> on \(\sin \theta _j\) and on \(F_N(\theta _j)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:remainder">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.11</span>
+    <span class="theorem_thmtitle">The remainder; Theorem 5 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-remainder.html#thm:remainder">#</a>
+    
+    <a class="icon proof" href="chap-remainder.html#a0000000080"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:large">Lemma 4.9</a></li>
+          
+          <li><a href="chap-remainder.html#lem:small">Lemma 4.10</a></li>
+          
+          <li><a href="chap-setting.html#lem:orthogonal">Lemma 2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.remainder_bound" class="lean_decl">Jacobi.remainder_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\), let \(d_k=k+1\), and let \(\gamma =\min (\frac12,1+\alpha ,1+\beta )\). There is a constant \(C\) that depends only on \(\alpha \) and \(\beta \) such that for all \(N\ge 4\), all degrees \(k\) and all labels \(j\), </p>
+<div class="displaymath" id="a0000000081">
+  \[ |R_{kj}|\le \frac C{\sqrt{d_k\ell _j}}\, \min \Big(t,\frac1t\Big)^{\gamma }\qquad \text{with}\qquad t=\frac{d_k\ell _j}N . \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000080">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> For \(t\ge T\), we use Lemma&#160;<a href="chap-remainder.html#lem:large">4.9</a>. For \(t\le T\), the entries of \(V\) are bounded by Lemma&#160;<a href="chap-remainder.html#lem:small">4.10</a>, and the entries of \(L\) are at most \(\sqrt{2/N}\). In both cases, the bound has the form of the theorem, because \(\sqrt N=\sqrt{d_k\ell _j/t}\) and \(\gamma \le \min (\frac12,\alpha +1,\beta +1)\). For the finitely many \(N{\lt}K\), the entries are bounded by a constant. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-signal.html" title="A Jacobi polynomial is a wave"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-circuit.html" title="The circuit"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

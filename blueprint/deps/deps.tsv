@@ -1,0 +1,86 @@
+def:polynomials		
+def:numbers		
+def:rodrigues	def:numbers	
+lem:polynomials	def:polynomials,def:rodrigues	def:numbers
+def:nodes	def:polynomials	
+lem:gauss	def:nodes	def:rodrigues,def:polynomials,lem:polynomials,def:numbers
+def:transform	def:nodes,def:polynomials	
+lem:orthogonal	def:transform	def:nodes,def:polynomials,lem:polynomials,lem:gauss
+def:circuit		
+def:fourier	def:circuit	
+def:measure	def:circuit	
+thm:main	def:fourier,def:circuit,def:transform	def:exacton,lem:exists-exact,lem:exacton
+cor:gates-a	def:circuit,def:transform	lem:gates
+prop:lower	def:circuit,def:transform,def:measure	lem:wrong,lem:three,lem:untouched
+def:S	def:polynomials	
+def:A		
+def:F	def:numbers,def:rodrigues,def:A	
+def:path	def:A	
+lem:deform	def:A,def:path,def:polynomials	
+lem:LP	def:A,def:path,def:rodrigues	
+lem:LPF	def:path,def:rodrigues,def:polynomials,def:numbers,def:F	def:A,lem:LP
+thm:signal-a	def:S,def:numbers,def:F	def:polynomials,def:rodrigues,def:path,def:A,lem:deform,lem:LPF,lem:polynomials
+lem:wronskian	def:numbers,def:F	def:polynomials,def:rodrigues,def:A,def:path,lem:deform,lem:LPF
+def:argF	def:F	
+lem:argF	def:argF	def:F,def:A,def:path,def:numbers,lem:wronskian,def:rodrigues,def:polynomials
+lem:monotone		
+thm:signal-b	def:F,def:numbers,def:argF,def:nodes	lem:monotone,lem:wronskian,lem:argF,def:polynomials,lem:gauss,def:rodrigues,def:S,thm:signal-a,lem:polynomials
+lem:weights-signal	def:nodes,def:numbers,def:polynomials,def:F	lem:gauss,def:rodrigues,lem:polynomials,def:A,def:path,lem:LPF
+thm:signal-c	def:transform,def:numbers,def:F,def:nodes,def:S	def:polynomials,lem:gauss,lem:weights-signal
+def:main-part	def:numbers,def:transform	
+lem:phase-node	def:numbers,def:nodes,def:main-part,def:argF	def:polynomials,lem:gauss,def:rodrigues,lem:argF,lem:wronskian,def:S,def:F,thm:signal-a,lem:polynomials,lem:monotone
+lem:fixed-function	def:A	def:path
+lem:signal-close	def:F,def:numbers	def:rodrigues,def:polynomials,lem:fixed-function,def:A,def:path,lem:wronskian
+lem:argF-small	def:argF,def:F	lem:signal-close,lem:argF,def:numbers,def:rodrigues,def:polynomials
+lem:node-ge	def:nodes	def:rodrigues,def:polynomials,lem:gauss,lem:polynomials,def:numbers
+lem:positions	def:argF,def:nodes,def:main-part	def:F,lem:argF-small,def:numbers,def:polynomials,lem:gauss,def:rodrigues,lem:argF,lem:wronskian,def:S,thm:signal-a,lem:polynomials,lem:monotone,lem:node-ge
+lem:small-S	def:S	def:polynomials,def:F,lem:signal-close,def:numbers,thm:signal-a,lem:node-ge,def:rodrigues,lem:polynomials
+lem:large	def:main-part,def:transform	def:nodes,lem:positions,def:F,lem:signal-close,def:argF,lem:argF-small,def:numbers,def:polynomials,lem:gauss,lem:phase-node,def:S,thm:signal-a,thm:signal-c
+lem:small	def:main-part,def:transform	def:nodes,lem:positions,def:F,lem:signal-close,def:S,lem:small-S,def:polynomials,lem:gauss,def:numbers,thm:signal-c
+thm:remainder	def:main-part	def:transform,lem:large,lem:small,lem:orthogonal
+def:exact	def:fourier	
+def:layers		
+lem:cossin	def:fourier,def:exact	def:circuit,def:layers
+def:good		
+def:tame		
+lem:tame	def:good,def:tame	
+lem:signal-good	def:good,def:rodrigues,def:S,def:nodes	def:numbers,def:main-part,lem:positions,def:argF,def:polynomials,lem:gauss,lem:argF,lem:wronskian,def:F,thm:signal-a,lem:polynomials,lem:monotone,lem:signal-close,def:A,lem:fixed-function,def:path,lem:tame,def:tame,lem:argF-small
+lem:agree	def:good	
+lem:Rn	def:numbers,def:F,def:nodes,def:S,def:main-part	thm:remainder,def:transform,thm:signal-c
+lem:waves	def:numbers,def:fourier,def:circuit,def:main-part	
+def:onestep	def:layers	
+lem:means	def:exact,def:onestep,def:fourier,lem:waves,def:layers	def:circuit
+lem:step-gates	def:exact,def:onestep,def:fourier	def:circuit,def:layers
+lem:step	def:exact,def:circuit,def:transform	def:numbers,lem:waves,def:fourier,def:main-part,lem:Rn,def:layers,def:good,def:F,def:nodes,def:S,lem:tame,def:tame,lem:signal-close,def:A,lem:fixed-function,def:path,def:rodrigues,def:polynomials,def:argF,lem:argF-small,lem:positions,lem:gauss,lem:argF,lem:wronskian,thm:signal-a,lem:polynomials,lem:monotone,lem:signal-good,lem:means,def:onestep,lem:step-gates,thm:signal-c
+lem:amplify		
+lem:amplify-gates	def:exact,def:circuit,lem:amplify	def:fourier
+def:exacton	def:exact,def:circuit,def:transform	
+lem:exists-exact	def:exacton	def:exact,def:circuit,def:transform,lem:step,lem:amplify,lem:amplify-gates,def:fourier,lem:orthogonal
+lem:approx-fourier	def:fourier,def:exact	def:circuit
+lem:exacton	def:exacton,def:fourier,def:circuit,def:transform	def:exact,lem:approx-fourier
+def:trunc	def:circuit	
+lem:trunc	def:circuit,def:trunc,def:fourier	def:exact
+lem:gates	def:circuit,def:fourier,def:transform	thm:main,def:trunc,lem:trunc
+def:linear	def:measure,def:fourier	
+lem:measured	def:fourier,def:measure,def:circuit	def:exact
+lem:linear-count	def:linear,def:measure,def:transform	def:fourier,def:circuit,def:exacton,lem:exists-exact,lem:exacton,lem:measured,lem:orthogonal
+lem:first-row	def:main-part,def:transform	def:nodes,lem:positions,def:argF,def:F,lem:argF-small,def:rodrigues,def:numbers,def:polynomials,lem:gauss,def:S,thm:signal-c,lem:polynomials
+lem:wrong	def:circuit,def:transform	lem:first-row,lem:orthogonal
+lem:untouched	def:measure,def:circuit,def:transform,lem:wrong	lem:orthogonal
+lem:three	def:measure	def:circuit
+def:lambda	def:main-part	
+lem:fin	def:main-part,def:lambda	
+lem:lambda	def:lambda,lem:fin	def:main-part
+lem:groups		
+lem:classes	def:lambda	def:main-part,lem:Rn,lem:agree,def:good,def:numbers,def:F,def:nodes,def:S,lem:tame,def:tame,lem:signal-close,def:A,lem:fixed-function,def:path,def:rodrigues,def:polynomials,def:argF,lem:argF-small,lem:positions,lem:gauss,lem:argF,lem:wronskian,thm:signal-a,lem:polynomials,lem:monotone,lem:signal-good,def:transform,thm:signal-c
+lem:step6	def:lambda,def:exact,def:circuit,def:transform	lem:Rn,def:main-part,def:numbers,def:layers,lem:classes,lem:agree,def:good,def:F,def:nodes,def:S,lem:tame,def:tame,lem:signal-close,def:A,lem:fixed-function,def:path,def:rodrigues,def:polynomials,def:argF,lem:argF-small,lem:positions,lem:gauss,lem:argF,lem:wronskian,thm:signal-a,lem:polynomials,lem:monotone,lem:signal-good,thm:signal-c,lem:fin,lem:lambda,lem:groups,def:fourier,def:onestep,lem:step-gates,lem:means,lem:cossin
+lem:exact6	def:lambda,def:exacton	def:exact,def:circuit,def:transform,lem:step6,lem:amplify,def:fourier,lem:amplify-gates,lem:orthogonal
+thm:factor	def:lambda,def:fourier,def:circuit,def:transform	def:exacton,lem:exact6,lem:exacton
+def:path-flow		
+def:generators	def:polynomials,def:numbers,def:nodes	
+lem:antisymmetric	def:generators	def:nodes
+lem:node-derivative	def:nodes,def:rodrigues,def:numbers,def:polynomials	lem:gauss,lem:polynomials
+lem:dV	def:transform,def:generators	def:nodes,def:rodrigues,lem:node-derivative,def:polynomials,lem:polynomials,def:numbers,lem:gauss,lem:orthogonal,lem:antisymmetric
+lem:ode		
+lem:flows	def:path-flow,def:generators	def:polynomials,def:rodrigues,lem:polynomials,def:numbers,lem:ode
+thm:product	def:path-flow,def:generators,def:transform	def:nodes,def:rodrigues,lem:node-derivative,def:polynomials,lem:polynomials,def:numbers,lem:gauss,lem:dV,def:argF,def:F,thm:signal-b,lem:argF,def:S,thm:signal-c,def:A,def:path,thm:signal-a,lem:orthogonal,lem:antisymmetric,lem:flows

@@ -1,0 +1,24 @@
+% Macros and settings for both the web version and the pdf version.
+
+% The theorem-like environments below appear in the dependency graph.
+% They share one counter, which starts again in each chapter.
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\Udeg}{U_{\mathrm{deg}}}
+\newcommand{\Unode}{U_{\mathrm{node}}}
+\newcommand{\Gdeg}{G_{\mathrm{deg}}}
+\newcommand{\Gnode}{G_{\mathrm{node}}}
+\newcommand{\Lean}[1]{\texttt{#1}}

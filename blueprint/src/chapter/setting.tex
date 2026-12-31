@@ -1,0 +1,155 @@
+\chapter{The transform and its cost}\label{chap:setting}
+
+This chapter contains the definitions of Section 2 of the manuscript and the statements of its main results on the cost of the transform. The proofs of these results come in later chapters.
+
+\section{The Jacobi transform}
+
+\begin{definition}[The weight and the orthonormal polynomials]\label{def:polynomials}
+\lean{Jacobi.w, Jacobi.IsOrthonormal, Jacobi.p}
+\leanok
+Let $\alpha,\beta$ be real. The weight is $w(x)=(1-x)^\alpha(1+x)^\beta$ on $[-1,1]$. A family $q_0,q_1,\dots$ of real polynomials is orthonormal for $w$ if $q_k$ has the degree $k$ and a positive leading coefficient, and if
+\[\int_{-1}^1q_k(x)\,q_l(x)\,w(x)\,\dd x=\delta_{kl}\qquad\text{for all }k,l.\]
+We write $p_0,p_1,\dots$ for such a family. In Lean, $p$ is chosen with Hilbert's choice operator, and Lemma~\ref{lem:polynomials} shows that it is the unique orthonormal family if $\alpha,\beta>-1$.
+\end{definition}
+
+\begin{definition}[The numbers of the phase]\label{def:numbers}
+\lean{Jacobi.ρ, Jacobi.ν, Jacobi.χ}
+\leanok
+Let $\rho=\frac{\alpha+\beta+1}2$, $\nu_k=k+\rho$, $\nu=\nu_N$ and $\chi=(2\alpha+1)\frac\pi4$.
+\end{definition}
+
+\begin{definition}[Rodrigues' formula]\label{def:rodrigues}
+\lean{Jacobi.D, Jacobi.P, Jacobi.h}
+\leanok
+\uses{def:numbers}
+Let $D_{\alpha\beta}f=(1-x^2)f'+\big(\beta-\alpha-(\alpha+\beta+2)x\big)f$, so that $w\cdot D_{\alpha\beta}f=\big((1-x^2)\,w\,f\big)'$. The classical Jacobi polynomials are $P_0=1$ and
+\[P_{k+1}^{(\alpha,\beta)}=-\frac1{2(k+1)}\,D_{\alpha\beta}P_k^{(\alpha+1,\beta+1)} .\]
+Their squared norms are
+\[h_k=\frac{2^{2\rho}\,\Gamma(k+\alpha+1)\,\Gamma(k+\beta+1)}{k!\,(2k+2\rho)\,\Gamma(k+2\rho)}\quad(k\ge1),\qquad h_0=\frac{2^{2\rho}\,\Gamma(\alpha+1)\,\Gamma(\beta+1)}{\Gamma(2\rho+1)},\]
+where $\rho=\frac{\alpha+\beta+1}2$.
+\end{definition}
+
+\begin{lemma}[The orthonormal polynomials]\label{lem:polynomials}
+\lean{Jacobi.isOrthonormal_P, Jacobi.IsOrthonormal.eq_P, Jacobi.isOrthonormal_p, Jacobi.p_eq}
+\leanok
+\uses{def:polynomials, def:rodrigues}
+Let $\alpha,\beta>-1$. The polynomials $P_k/\sqrt{h_k}$ are orthonormal for $w$, and every orthonormal family is equal to this one. In particular, $p_k=P_k/\sqrt{h_k}$ for all $k$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Integration by parts with $D_{\alpha\beta}$ shows that $P_k$ is orthogonal to all polynomials of lower degree, and it gives $\int P_k^2\,w=h_k$. The leading coefficient of $P_k$ is positive. An orthonormal family is determined by its degrees, its signs and the orthogonality, so it is unique.
+\end{proof}
+
+\begin{definition}[Gauss nodes and Gauss weights]\label{def:nodes}
+\lean{Jacobi.IsNodes, Jacobi.θ, Jacobi.IsWeights, Jacobi.lam}
+\leanok
+\uses{def:polynomials}
+Let $N\ge1$. The angles of the Gauss nodes are the increasing numbers $0<\theta_0<\dots<\theta_{N-1}<\pi$ for which $x_j=\cos\theta_j$ is a zero of $p_N$. The Gauss weights are numbers $\lambda_j$ such that
+\[\sum_{j=0}^{N-1}\lambda_j\,f(x_j)=\int_{-1}^1f(x)\,w(x)\,\dd x\]
+holds for every polynomial $f$ of degree at most $2N-1$. In Lean, both are chosen with Hilbert's choice operator.
+\end{definition}
+
+\begin{lemma}[The nodes and the weights exist]\label{lem:gauss}
+\lean{Jacobi.isNodes_θ, Jacobi.IsNodes.eq, Jacobi.isWeights_lam, Jacobi.IsWeights.eq, Jacobi.lam_pos}
+\leanok
+\uses{def:nodes}
+Let $\alpha,\beta>-1$ and $N\ge1$. The polynomial $p_N$ has $N$ simple zeros in $(-1,1)$, so the angles $\theta_j$ exist, and they are unique. The Gauss weights exist, they are unique, and they are positive.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:polynomials}
+The zeros of $P_N$ in $(-1,1)$ are simple, and there are $N$ of them, because $P_N$ is orthogonal to every polynomial of lower degree. The weights are the integrals of the Lagrange polynomials of the nodes.
+\end{proof}
+
+\begin{definition}[The Jacobi transform]\label{def:transform}
+\lean{Jacobi.V}
+\leanok
+\uses{def:nodes}
+The Jacobi transform is the $N\times N$ matrix
+\[V_{kj}(\alpha,\beta)=\sqrt{\lambda_j}\;p_k(x_j),\qquad0\le k,j\le N-1 .\]
+\end{definition}
+
+\begin{lemma}[The Jacobi transform is orthogonal]\label{lem:orthogonal}
+\lean{Jacobi.V_mul_transpose}
+\leanok
+\uses{def:transform}
+For $\alpha,\beta>-1$, we have $VV^{\mathsf T}=1$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:gauss}
+The products $p_kp_l$ have degree at most $2N-2$, so the Gauss quadrature gives
+\[
+\sum_j\lambda_j\,p_k(x_j)\,p_l(x_j)=\int_{-1}^1p_k(x)\,p_l(x)\,w(x)\,\mathrm{d}x=\delta_{kl}.
+\]
+\end{proof}
+
+\section{Circuits and their cost}
+
+\begin{definition}[Gates and circuits]\label{def:circuit}
+\lean{Jacobi.Gate, Jacobi.run, Jacobi.load, Jacobi.block, Jacobi.onLabels, Jacobi.Implements}
+\leanok
+Let $\iota$ be a finite set of qubits. A gate is a single-qubit gate (any unitary $2\times2$ matrix on one qubit), a CNOT gate, or a Toffoli gate. A circuit is a list of gates. Its matrix is the product of the matrices of its gates, and the first gate in the list acts first. A register of $n$ qubits holds the number $\sum_tx_t2^t$, where $x_t$ is the value of its qubit $t$. Let $i$ and $o$ be two registers of $n$ qubits. The block of a matrix $U$ consists of the entries of $U$ in which the data are in the register $i$ at the beginning and in the register $o$ at the end, and in which all other qubits are in $|0\rangle$ at both times. The matrix $U$ implements an $N\times N$ matrix $G$, where $N=2^n$, with error $\eps$ if its block differs from $G$ by at most $\eps$ in operator norm.
+\end{definition}
+
+\begin{definition}[Fourier transforms in a circuit]\label{def:fourier}
+\lean{Jacobi.fourier, Jacobi.addAncillas, Jacobi.IsFourier, Jacobi.Op, Jacobi.runWith, Jacobi.runExact, Jacobi.fourierCount, Jacobi.furtherGates, Jacobi.dataReg}
+\leanok
+\uses{def:circuit}
+The Fourier transform on $m$ qubits is the matrix with the entries $\FT_{xy}=e^{2\pi\ii xy/2^m}/\sqrt{2^m}$. A matrix $G$ on $m$ qubits and on further ancillas $\kappa$ is an approximate Fourier transform with error $\eps'$ if $G$ is unitary and if
+\[\big\|G\big(|\varphi\rangle|0\rangle\big)-\big(\FT|\varphi\rangle\big)|0\rangle\big\|\le\eps'\,\big\||\varphi\rangle\big\|\]
+for every vector $|\varphi\rangle$ on the $m$ qubits. A circuit with Fourier transforms is a list of elements. Each element is a gate, a Fourier transform on a register of $m$ qubits, or the inverse of a Fourier transform. If $G$ is a matrix on $m$ qubits and on the ancillas $\kappa$, then the circuit has the matrix in which $G$ implements every Fourier transform and $G^\dagger$ every inverse. With the exact Fourier transform in place of $G$, the circuit has its exact matrix. We count the Fourier transforms together with their inverses, and separately the further gates. In the circuits of Theorems 1 and 6, the data are in the first register, the further ancillas in the second register, and the ancillas of the Fourier transform in the third register.
+\end{definition}
+
+\begin{definition}[Circuits with measurements and the diamond norm]\label{def:measure}
+\lean{Jacobi.Step, Jacobi.gateCount, Jacobi.touched, Jacobi.channel, Jacobi.traceNorm, Jacobi.DiamondLe, Jacobi.ImplementsDiamond}
+\leanok
+\uses{def:circuit}
+A circuit with measurements is a list of operations. Each operation is a measurement of one qubit in the computational basis, or a gate that may depend on the outcomes of all earlier measurements but acts on a fixed set of at most three qubits. The touched qubits are the qubits in these sets, and the gate count is the number of gates. Its channel starts with the data in a register $i$ and with all other qubits in $|0\rangle$. At the end, it keeps the register $o$ and takes the partial trace over all other qubits. Two maps $\Phi$ and $\Psi$ have at most the distance $\eps$ in diamond norm if
+\[\big\|(\Phi\otimes\mathrm{id})(\rho)-(\Psi\otimes\mathrm{id})(\rho)\big\|_1\le\eps\]
+for every state $\rho$ of the qubits and of a reference system of any finite dimension, where $\|\cdot\|_1$ is the trace norm. A circuit with measurements implements $G$ with error $\eps$ in diamond norm if its channel has at most the distance $\eps$ from the map $\rho\mapsto G\rho G^\dagger$.
+\end{definition}
+
+\section{The main results on the cost}
+
+\begin{theorem}[Jacobi transforms from a constant number of Fourier transforms; Theorem 1 of the manuscript]\label{thm:main}
+\lean{Jacobi.jacobi_transform}
+\leanok
+\uses{def:fourier, def:transform}
+Let $\alpha,\beta>-1$ be real. There are constants $M$ and $C$ that depend only on $\alpha$ and $\beta$ such that the following holds for every $N=2^n\ge4$ and $0<\eps\le\frac14$. The Jacobi transform $V(\alpha,\beta)$ on the $N$ Gauss nodes has a circuit with error $\eps$ that consists of
+\begin{enumerate}
+\item[(i)] $M$ Fourier transforms on $n+1$ qubits or their inverses, and
+\item[(ii)] at most $C\big(n+\log^3\frac1\eps\big)$ further gates.
+\end{enumerate}
+It is enough to implement each Fourier transform with an error of $\eps/C$. Besides the ancillas of the Fourier transforms, $C\big(n+\log^2\frac1\eps\big)$ ancillas are enough.
+\end{theorem}
+
+\begin{remark}
+The manuscript adds that the classical computation in advance takes $\mathrm{poly}(n,\log\frac1\eps)$ bit operations. This sentence is not formalized. In the Lean statement, the same approximate Fourier transform $G$ is used at every place, and its exact inverse $G^\dagger$ for every inverse. The proof is in Chapter~\ref{chap:circuit}.
+\end{remark}
+
+\begin{corollary}[Gate counts with the truncated Fourier transform; Corollary 2 (a) of the manuscript]\label{cor:gates-a}
+\lean{Jacobi.gate_count, Jacobi.gate_count_fixed}
+\leanok
+\uses{def:circuit, def:transform}
+Under the assumptions of Theorem~\ref{thm:main}, the circuit with the truncated Fourier transform~\cite{Cop94,CW00} has $O\big(n\log\frac n\eps+\log^3\frac1\eps\big)$ gates. At a fixed error, this is $O(n\log n)$.
+\end{corollary}
+
+\begin{corollary}[Gate counts with the Fourier transform of linear size; Corollary 2 (b) of the manuscript]\label{cor:gates-b}
+\uses{def:measure, def:transform}
+Under the assumptions of Theorem~\ref{thm:main}, the circuit with the Fourier transform of linear size~\cite{MEB26} has $O\big(n+\log^3\frac1\eps\big)$ operations. At a fixed error, this is $O(n)$. In this case, the circuit contains measurements, later gates depend on their outcomes, and $\eps$ is the error in diamond norm.
+\end{corollary}
+
+\begin{remark}
+In this repository, the Lean proof of Corollary 2 (b) is not complete. In Lean, we prove the corollary from the property of Definition~\ref{def:linear} (Lemma~\ref{lem:linear-count}). The circuit of Mele, Eisert and Bittel without measurements~\cite{MEB26b} has this property (Theorem~\ref{thm:meb} and Lemma~\ref{lem:meb-linear}). We also proved this last step in Lean, but the proof is not in this repository yet, as we explain after Theorem~\ref{thm:meb}. A circuit without measurements is a special case of a circuit with measurements, so the statement is the one of the manuscript. The proofs of both parts are in Chapter~\ref{chap:counts}.
+\end{remark}
+
+\begin{proposition}[A linear count is necessary; Proposition 3 of the manuscript]\label{prop:lower}
+\lean{Jacobi.lower_bound}
+\leanok
+\uses{def:transform, def:measure}
+Let $\alpha,\beta>-1$ be real. There is an error $\eps_0>0$ that depends only on $\alpha$ and $\beta$ such that every circuit for $V(\alpha,\beta)$ with an error below $\eps_0$ has at least $n/3$ gates. This also holds for circuits with measurements and for the error in diamond norm.
+\end{proposition}

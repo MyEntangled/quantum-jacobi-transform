@@ -1,0 +1,104 @@
+\chapter{The constant factor}\label{chap:factor}
+
+This chapter follows Section 3.3 and Appendix F of the manuscript, and it proves Theorem 6. The number $M$ of Fourier transforms follows from the smallest normalization $\Lambda_N$ that the choices in one use of the circuit allow.
+
+\begin{definition}[The smallest normalization]\label{def:lambda}
+\lean{Jacobi.lab, Jacobi.Rp, Jacobi.AdmissibleWith, Jacobi.Admissible, Jacobi.LambdaN}
+\leanok
+\uses{def:main-part}
+Write the label $j$ as a pair $(e,i)$ of an end $e\in\{0,1\}$ and a position $i<N/2$, with $j=i$ for $e=0$ and $j=N-1-i$ for $e=1$, and let $R'_{k,\sigma i}=\big(R_{k,(0,i)}+(-1)^\sigma R_{k,(1,i)}\big)/\sqrt2$. A number $\Lambda$ is admissible if there are vectors $X(k)=(X^s_c(k))$ and $Y(j)=(Y^s_c(j))$, whose index $c$ runs through a finite or countable set and which have finite norms, and nonnegative numbers $P_k(\sigma,i)$ and $Q_{\sigma i}(k)$, such that
+\begin{align*}
+&\textstyle\sum_cX^0_c(k)Y^0_c(j)=\cos(a_kb_j),\qquad\sum_cX^1_c(k)Y^1_c(j)=-\sin(a_kb_j),\qquad|R'_{k,\sigma i}|\le\sqrt{P_k(\sigma,i)\,Q_{\sigma i}(k)},\\
+&\textstyle\|X(k)\|^2+\sum_{\sigma,i}P_k(\sigma,i)\le\Lambda,\qquad\|Y(e,i)\|^2+\sum_kQ_{\sigma i}(k)\le\Lambda
+\end{align*}
+for all degrees $k$, labels $j=(e,i)$ and signs $\sigma$. The smallest normalization $\Lambda_N(\alpha,\beta)$ is the infimum of all admissible numbers. These are the conditions of the phase encoding (eq:phaseenc) and of the lemma on one use (eq:budget) in the manuscript.
+\end{definition}
+
+\begin{lemma}[Finitely many indices are enough]\label{lem:fin}
+\lean{Jacobi.AdmissibleFin, Jacobi.AdmissibleFin.admissible, Jacobi.AdmissibleWith.nat, Jacobi.AdmissibleWith.fin}
+\leanok
+\uses{def:lambda}
+If $\Lambda$ is admissible with a countable set of indices, then $\Lambda+\varsigma$ is admissible with a finite set of indices, for every $\varsigma>0$. Conversely, a finite set of indices is a special case.
+\end{lemma}
+
+\begin{proof}
+\leanok
+We number the indices with the natural numbers, keep the first terms of each sum, and write the rest of the sums with $N$ new indices. The manuscript makes the same reduction with an orthogonal projection, in the remark after eq:phaseenc.
+\end{proof}
+
+\begin{lemma}[The infimum is a real number]\label{lem:lambda}
+\lean{Jacobi.exists_admissible, Jacobi.LambdaN_le, Jacobi.exists_admissible_lt}
+\leanok
+\uses{lem:fin}
+For every $N$, some number is admissible. For $N\ge1$, the admissible numbers are bounded from below by $0$, so every admissible number is at least $\Lambda_N$. For every $\varsigma>0$, some number below $\Lambda_N+\varsigma$ is admissible with finitely many indices.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The simplest choice is admissible: $X(k)$ is the unit vector with the index $k$, the vector $Y(j)$ has the entries $\cos(a_cb_j)$ and $-\sin(a_cb_j)$ for the indices $c<N$, and $P=Q=|R'|$. Every admissible number is at least the sum of the nonnegative terms for one degree. The last claim follows from Lemma~\ref{lem:fin}.
+\end{proof}
+
+\begin{lemma}[Groups of phases; Steps 3 to 5 of Appendix F]\label{lem:groups}
+\lean{Jacobi.Enc, Jacobi.ssq, Jacobi.exists_group_enc}
+\leanok
+Let $X,Y$ encode a phase $\varphi_{kj}$ with finitely many indices. Let the degrees fall into groups $g(k)$ and the labels into groups $h(j)$, and let $\Phi_{gh}$ be a phase with $|\Phi_{g(k)h(j)}-\varphi_{kj}|\le\delta$. Then there are vectors $X'_g$ and $Y'_h$ with at most $4|\Gamma|(|\Gamma|+1)$ indices, where $\Gamma$ is the set of groups of degrees, that encode $\Phi$ exactly, and whose squared norms are at most $1+2\sqrt{|\Gamma|}\,\delta$ times the squared norms of $X(k)$ and $Y(j)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+In each group, we take a degree with the smallest norm. We project the vectors on the span of the chosen ones, and we correct the phase with a shift.
+\end{proof}
+
+\begin{lemma}[Weights that are constant on classes; Steps 1, 2 and 6 of Appendix F]\label{lem:classes}
+\lean{Jacobi.keyD, Jacobi.keyP, Jacobi.class_weights}
+\leanok
+\uses{def:lambda}
+Let $\alpha,\beta>-1$ and $\eps>0$. Let the degrees and the positions fall into classes by their numbers of digits and their leading digits, and let $P,Q$ satisfy $|R'_{k,\sigma i}|\le\sqrt{P_k(\sigma,i)Q_{\sigma i}(k)}$. In a window of pairs of classes, there are weights that depend only on the classes, whose product is the remainder at the smallest labels of the classes times the square root of the sizes of the classes, and whose sums exceed the averages of the sums of $P$ and $Q$ over the classes by at most $2\eps\,2^{C_0}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:Rn, lem:agree, lem:signal-good}
+By Lemma~\ref{lem:agree}, the remainder varies little on the classes in the window, because the computation of the remainder reads only the sizes and the leading digits of the labels. The Cauchy--Schwarz inequality then gives the bound on the averages, as in Step 2 of the manuscript. This replaces the bound on derivatives in the lemma on the slow variation of the remainder (Lemma 14 of the manuscript).
+\end{proof}
+
+\begin{lemma}[One step of Theorem 6]\label{lem:step6}
+\lean{Jacobi.T6.exists_step6}
+\leanok
+\uses{def:lambda, def:exact}
+Let $\alpha,\beta>-1$, $s>0$, $\Lambda_0<1/s$, and let $\mathcal N$ be a set of sizes with $\Lambda_N\le\Lambda_0$ for all $N\in\mathcal N$. There is a constant $K$ such that for all $m,p\ge1$ with $2^{m+1}\in\mathcal N$, there is a matrix $W$ on at most $K(m+p^2)$ qubits with an exact circuit with one Fourier transform on $m+2$ qubits, at most $K(m+p^3)$ further gates and $K(m+p^2)$ further qubits, whose block is within $K/2^p$ of $s\,V$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:classes, lem:lambda, lem:groups, lem:step-gates, lem:means, lem:cossin}
+The step is $U_L^\dagger\,\mathcal M\,U_R$. In one branch, $\mathcal M$ is the cosine-sine transform of Lemma~\ref{lem:cossin}, and $U_R$ and $U_L$ prepare one-hot registers with the amplitudes of the encodings of Lemma~\ref{lem:groups} and the weights of Lemma~\ref{lem:classes}. The groups of the phase come from the top digits of the labels, and the rest of the phase is applied with rotations that are controlled by single digits. In the other branch, $\mathcal M$ is the step of Lemma~\ref{lem:step}, which adds the difference between the remainder and its values on the classes. The Lean proof differs from the manuscript in these details, which are not needed for the text.
+\end{proof}
+
+\begin{lemma}[Exact circuits with $M$ Fourier transforms]\label{lem:exact6}
+\lean{Jacobi.exists_exact6}
+\leanok
+\uses{def:lambda, def:exacton}
+Let $\alpha,\beta>-1$, let $M$ be odd, let $\Lambda_0<1/\sin\frac\pi{2M}$, and let $\Lambda_N\le\Lambda_0$ for all $N\in\mathcal N$. Then $V$ has exact circuits with $M$ Fourier transforms on $\mathcal N$ (Definition~\ref{def:exacton}).
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:step6, lem:amplify-gates}
+Lemma~\ref{lem:step6} with $s=\sin\frac\pi{2M}$, Lemma~\ref{lem:amplify} with $M=2r+1$, and Lemma~\ref{lem:amplify-gates}.
+\end{proof}
+
+\begin{theorem}[The constant factor; Theorem 6 of the manuscript]\label{thm:factor}
+\lean{Jacobi.constant_factor}
+\leanok
+\uses{def:lambda, def:fourier}
+Let $\alpha,\beta>-1$ be real, let $M\ge3$ be odd, and let $\mathcal N$ be a set of sizes $N=2^n\ge4$ with
+\[\sup_{N\in\mathcal N}\Lambda_N(\alpha,\beta)<\frac1{\sin\frac\pi{2M}} .\]
+There is a constant $C$ such that for all $N\in\mathcal N$ and $0<\eps\le\frac14$, the Jacobi transform $V(\alpha,\beta)$ has a circuit with error $\eps$ that consists of $M$ Fourier transforms on $n+1$ qubits or their inverses and of at most $C\big(n+\log^3\frac1\eps\big)$ further gates. It is enough to implement each Fourier transform with an error of $\eps/C$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:exact6, lem:exacton}
+Lemma~\ref{lem:exact6} and Lemma~\ref{lem:exacton}. In Lean, the condition on the supremum is written as the existence of a number $\Lambda_0<1/\sin\frac\pi{2M}$ with $\Lambda_N\le\Lambda_0$ for all $N\in\mathcal N$, which is equivalent. The proof does not need $M\ge3$, but the hypothesis is kept, so that the statement is the one of the manuscript.
+\end{proof}

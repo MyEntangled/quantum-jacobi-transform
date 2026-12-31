@@ -1,0 +1,183 @@
+\chapter{A Jacobi polynomial is a wave}\label{chap:signal}
+
+This chapter follows Section 3.1 and Appendix A of the manuscript. It proves the three parts of Theorem 4: the weighted polynomial is the real part of a signal with a known phase, the nodes are the points at which this phase takes given values, and the entries of $V$ are values of the weighted polynomials.
+
+\section{The signal}
+
+\begin{definition}[The weighted polynomials]\label{def:S}
+\lean{Jacobi.S}
+\leanok
+\uses{def:polynomials}
+For $0<\theta<\pi$, let
+\[S_k(\theta)=\sqrt{\frac\pi2\,w(\cos\theta)\,\sin\theta}\;\;p_k(\cos\theta).\]
+\end{definition}
+
+\begin{definition}[The fixed function]\label{def:A}
+\lean{Jacobi.z, Jacobi.r, Jacobi.τ, Jacobi.B, Jacobi.A}
+\leanok
+Let $0<\theta<\pi$ and $z=e^{\ii\theta}$. For real $v$, let $r(v)=\sqrt{1-z^2+v^2}$ with the principal root, and let $\tau(v)=\big(z+v\,r(v)\big)/(1+v^2)$. For the signs $s=\pm1$, let
+\[B_s(v)=\sqrt{1+v^2}\;\frac{1-s\,\tau(v)}{1-s\,z}.\]
+The fixed function is $A(v,\theta)=B_1(v)^\alpha\,B_{-1}(v)^\beta\,r(0)/r(v)$ with the principal powers. In the manuscript, $B_-$ is $B_1$ and $B_+$ is $B_{-1}$. The powers are continuous in $v$, because $B_{\pm1}(v)$ never lies on the negative real axis.
+\end{definition}
+
+\begin{definition}[The signal]\label{def:F}
+\lean{Jacobi.c, Jacobi.F}
+\leanok
+\uses{def:rodrigues, def:A}
+Let $c_k=2^\rho/\sqrt{2\pi h_k}$. The signal of the degree $k$ is
+\[F_k(\theta)=c_k\int_{-\infty}^\infty\frac{A(v,\theta)}{(1+v^2)^{\nu_k+\frac12}}\,\dd v .\]
+\end{definition}
+
+\begin{definition}[Integrals along the path]\label{def:path}
+\lean{Jacobi.τ', Jacobi.wc, Jacobi.𝓛, Jacobi.κ}
+\leanok
+\uses{def:A}
+For a function $f$ on the complex plane, let
+\[\mathcal L_{\alpha\beta}(f)=\int_{-\infty}^\infty f\big(\tau(v)\big)\,w\big(\tau(v)\big)\,\tau'(v)\,\dd v,\]
+where $w(u)=(1-u)^\alpha(1+u)^\beta$ with the principal powers. This is the integral of $fw$ along the curve $\tau$, which goes through the point $e^{\ii\theta}$. Let $\kappa(x)=\log\big(\ii(x+1)\big)-\log\big(\ii(x-1)\big)$, which is the integral of $1/(x-u)$ along the same curve.
+\end{definition}
+
+\begin{lemma}[Deformation of the path]\label{lem:deform}
+\lean{Jacobi.L_kernel}
+\leanok
+\uses{def:path, def:polynomials}
+Let $\alpha,\beta>-1$, let $g$ be a polynomial, and let $x\in(-1,1)$ have at least a positive distance $\delta$ from all points of the curve $\tau$. Then
+\[\mathcal L_{\alpha\beta}\Big(\frac{g(u)}{x-u}\Big)=g(x)\,w(x)\,\kappa(x)-\int_{-1}^1\frac{g(t)w(t)-g(x)w(x)}{t-x}\,\dd t .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+The curve $\tau$ and the interval $[-1,1]$ bound a region in which $gw$ is analytic, so the integral along the curve is the integral along the interval. Near the ends, the integrals converge because $\alpha,\beta>-1$.
+\end{proof}
+
+\begin{lemma}[Rodrigues' formula along the path]\label{lem:LP}
+\lean{Jacobi.L_P}
+\leanok
+\uses{def:path, def:rodrigues}
+Let $\alpha,\beta>-1$ and $m\ge0$. Then
+\[\mathcal L_{\alpha\beta}\Big(\frac{P_k(u)}{(x-u)^{m+1}}\Big)=\binom{m+k}k\,2^{-k}\;\mathcal L_{\alpha+k,\beta+k}\Big(\frac1{(x-u)^{m+k+1}}\Big).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+By induction on $k$, with Rodrigues' formula and one integration by parts along the curve in each step.
+\end{proof}
+
+\begin{lemma}[The integral along the path is the signal]\label{lem:LPF}
+\lean{Jacobi.L_P_eq_F}
+\leanok
+\uses{def:path, def:polynomials, def:F}
+Let $\alpha,\beta>-1$ and $0<\theta<\pi$. Then
+\[\mathcal L_{\alpha\beta}\Big(\frac{P_k(u)}{\cos\theta-u}\Big)=\sqrt{\frac{2\pi\,h_k\,w(\cos\theta)}{\sin\theta}}\;\;\ii\,e^{\ii(\nu_k\theta-\chi)}\,F_k(\theta).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:LP}
+By Lemma~\ref{lem:LP} with $m=0$, the integrand contains the power $\big[(1-\tau^2)/(2(\cos\theta-\tau))\big]^k$. On the curve $\tau$, this power is exactly $e^{\ii k\theta}(1+v^2)^{-k}$, and the other factors together give the function $A$. No expansion is needed.
+\end{proof}
+
+\begin{theorem}[The exact signal; Theorem 4 (a) of the manuscript]\label{thm:signal-a}
+\lean{Jacobi.S_eq}
+\leanok
+\uses{def:S, def:F}
+Let $\alpha,\beta>-1$. For all $k\ge0$ and $0<\theta<\pi$,
+\[S_k(\theta)=\Re\big[e^{\ii(\nu_k\theta-\chi)}F_k(\theta)\big].\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:deform, lem:LPF, lem:polynomials}
+We take $g=P_k$ and $x=\cos\theta$ in Lemma~\ref{lem:deform}. The imaginary part of $\kappa(x)$ is $\pi$, and the integral over the interval is real. So the imaginary part of the left side is $\pi P_k(x)w(x)$. With Lemma~\ref{lem:LPF} and $p_k=P_k/\sqrt{h_k}$, this gives the formula.
+\end{proof}
+
+\section{The phase and the nodes}
+
+\begin{lemma}[The derivative of the phase]\label{lem:wronskian}
+\lean{Jacobi.U, Jacobi.exists_deriv_U, Jacobi.F_ne_zero}
+\leanok
+\uses{def:F}
+Let $\alpha,\beta>-1$, $k\ge1$ and $0<\theta<\pi$, and let $U_k(\theta)=e^{\ii(\nu_k\theta-\chi)}F_k(\theta)$. Then $U_k$ is differentiable, and $\Im\big(\overline{U_k(\theta)}\,U_k'(\theta)\big)=\nu_k$. In particular, $F_k(\theta)\neq0$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:deform, lem:LPF}
+The real part of $U_k$ is $S_k$, and its imaginary part comes from the function of the second kind. Both parts solve the same differential equation of second order, so their Wronskian is constant, and its value is $\nu_k$.
+\end{proof}
+
+\begin{definition}[The branch of the argument]\label{def:argF}
+\lean{Jacobi.Dom, Jacobi.IsArgF, Jacobi.argF}
+\leanok
+\uses{def:F}
+Let $N\ge1$. A branch of $\arg F_N$ is a function $\varphi(\alpha,\beta,\theta)$ on $(-1,\infty)^2\times(0,\pi)$ that is continuous, satisfies $F_N=|F_N|\,e^{\ii\varphi}$, and vanishes at $\alpha=\beta=-\frac12$. In Lean, $\arg F_N$ is chosen with Hilbert's choice operator among these functions.
+\end{definition}
+
+\begin{lemma}[The branch exists and is unique]\label{lem:argF}
+\lean{Jacobi.exists_isArgF, Jacobi.IsArgF.eqOn}
+\leanok
+\uses{def:argF}
+For every $N\ge1$, there is a branch of $\arg F_N$, and two branches agree everywhere.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:wronskian}
+The signal $F_N$ is continuous in $(\alpha,\beta,\theta)$ and has no zeros (Lemma~\ref{lem:wronskian}), and its domain is simply connected. For $\alpha=\beta=-\frac12$, the function $A$ is one, so $F_N$ is positive there.
+\end{proof}
+
+\begin{lemma}[A phase with a positive Wronskian increases]\label{lem:monotone}
+\lean{Jacobi.strictMonoOn_phase}
+\leanok
+Let $U=|U|e^{\ii\Psi}$ on an open interval, where $\Psi$ is continuous, and let $U$ be differentiable with $\Im\big(\overline U\,U'\big)>0$. Then $\Psi$ is strictly increasing.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Where $U\neq0$, the derivative of $\Psi$ is $\Im(\overline UU')/|U|^2>0$.
+\end{proof}
+
+\begin{theorem}[The phase at the nodes; Theorem 4 (b) of the manuscript]\label{thm:signal-b}
+\lean{Jacobi.phase}
+\leanok
+\uses{def:argF, def:nodes}
+Let $\alpha,\beta>-1$ and $N\ge1$. The function $F_N$ has no zeros on $(0,\pi)$, and the phase $\nu\theta+\arg F_N(\theta)$ is strictly increasing. The angles of the nodes are the solutions of
+\[\nu\,\theta_j+\arg F_N(\theta_j)=\pi\big(j+\tfrac12\big)+\chi,\qquad j=0,\dots,N-1,\]
+where $\arg F_N$ is the branch of Definition~\ref{def:argF}.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:monotone, lem:argF, lem:gauss, thm:signal-a}
+By Lemmas~\ref{lem:wronskian} and~\ref{lem:monotone}, the phase of $U_N$ increases. By Theorem~\ref{thm:signal-a}, the zeros of $p_N(\cos\theta)$ are the points at which this phase is $\frac\pi2$ plus a multiple of $\pi$. Near the ends, the phase takes the values $\chi$ and $\pi N+\chi$ in the limits, so there are exactly $N$ such points, one for each $j$.
+\end{proof}
+
+\section{The entries of the transform}
+
+\begin{lemma}[The weights and the signal]\label{lem:weights-signal}
+\lean{Jacobi.lam_eq}
+\leanok
+\uses{def:nodes, def:F}
+Let $\alpha,\beta>-1$. For every node $j$,
+\[\lambda_j=\frac\pi\nu\;w(x_j)\,\sin\theta_j\;\big|F_N(\theta_j)\big|^2 .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:gauss, lem:LPF}
+We apply the Gauss quadrature to the polynomial $P_N(x)/(x-x_j)$ of degree $N-1$. This gives $\lambda_jP_N'(x_j)$ as an integral of the kind in Lemma~\ref{lem:deform}, which is the function of the second kind at the node. At the node, $S_N$ vanishes, so $U_N$ is purely imaginary. The Wronskian of Lemma~\ref{lem:wronskian} then gives the modulus of $U_N$ in terms of $\lambda_j$.
+\end{proof}
+
+\begin{theorem}[The entries of $V$; Theorem 4 (c) of the manuscript]\label{thm:signal-c}
+\lean{Jacobi.V_eq_S}
+\leanok
+\uses{def:transform, def:F, def:S}
+Let $\alpha,\beta>-1$. The entries of the Jacobi transform are
+\[V_{kj}=\sqrt{2/\nu}\;\big|F_N(\theta_j)\big|\;S_k(\theta_j).\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:weights-signal}
+By Lemma~\ref{lem:weights-signal}, $\sqrt{\lambda_j}=\sqrt{2/\nu}\;|F_N(\theta_j)|\,\sqrt{\frac\pi2\,w(x_j)\sin\theta_j}$, and the last factor is the factor in front of $p_k$ in the definition of $S_k$.
+\end{proof}

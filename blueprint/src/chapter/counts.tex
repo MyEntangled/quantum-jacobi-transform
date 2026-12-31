@@ -1,0 +1,180 @@
+\chapter{Gate counts and the lower bound}\label{chap:counts}
+
+This chapter proves Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, it uses the Fourier transform without measurements of Mele, Eisert and Bittel~\cite{MEB26b}, whose Lean proof is not in this repository yet.
+
+\section{The truncated Fourier transform}
+
+\begin{definition}[The truncated Fourier transform]\label{def:trunc}
+\lean{Jacobi.hadamard, Jacobi.cphase, Jacobi.qft, Jacobi.revGates, Jacobi.truncFourier}
+\leanok
+\uses{def:circuit}
+The truncated Fourier transform on $m$ qubits with the parameter $r$ consists of Hadamard gates, of the controlled phases with angles of at least $2\pi/2^r$ (each as five gates), and of the reversal of the qubits with $3\lfloor m/2\rfloor$ CNOT gates. It has at most $m(4+5r)$ gates.
+\end{definition}
+
+\begin{lemma}[The error of the truncation]\label{lem:trunc}
+\lean{Jacobi.qft_exact, Jacobi.qft_error, Jacobi.isFourier_truncFourier}
+\leanok
+\uses{def:trunc, def:fourier}
+Without truncation, the circuit gives the Fourier transform. With the parameter $r$, the truncated Fourier transform on $m$ qubits is an approximate Fourier transform with error $m^2\cdot2\pi/2^r$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{def:exact}
+Each omitted controlled phase changes the matrix by at most its angle, and there are at most $m^2$ of them, each with an angle below $2\pi/2^r$. This bound is cruder than the bound $2\pi m\,2^{-r}$ of the manuscript, but it gives the same count.
+\end{proof}
+
+\begin{lemma}[A circuit of gates]\label{lem:gates}
+\lean{Jacobi.Op.gates, Jacobi.exists_gates}
+\leanok
+\uses{def:fourier, def:transform}
+Let $\alpha,\beta>-1$. There are constants $M$ and $C>0$ such that for all $n\ge2$, all $0<\eps\le\frac14$ and all $r$ with $(n+1)^2\cdot2\pi/2^r\le\eps/C$, the Jacobi transform $V$ of size $2^n$ is implemented with error $\eps$ by a circuit of at most $C\big(n+\log^3\frac1\eps\big)+M(n+1)(4+5r)$ gates.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:main, lem:trunc}
+We insert the truncated Fourier transform of Lemma~\ref{lem:trunc} into the circuit of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary 2 (a)]
+\proves{cor:gates-a}
+\leanok
+\uses{lem:gates}
+We take $r$ of the order of $\log\frac n\eps$ in Lemma~\ref{lem:gates}. At a fixed error, the count is $O(n\log n)$.
+\end{proof}
+
+\section{The Fourier transform of linear size}
+
+\begin{definition}[The Fourier transform of linear size]\label{def:linear}
+\lean{Jacobi.LinearFourier}
+\leanok
+\uses{def:measure, def:fourier}
+We say that the Fourier transform has linear size if there is a constant $K$ such that for every number $m\ge1$ of qubits and every error $0<\eps\le1$, there is a circuit with measurements with at most $K\big(m+\log^3\frac m\eps\big)$ operations, on the $m$ qubits and on further ancillas, whose channel differs from $\rho\mapsto\FT\rho\FT^\dagger$ by at most $\eps$ in diamond norm. This is the property that the manuscript takes from Ref.~\cite{MEB26}.
+\end{definition}
+
+\begin{lemma}[Circuits with measurements in place of Fourier transforms]\label{lem:measured}
+\lean{Jacobi.fourier_cube, Jacobi.diamondLe_conj, Jacobi.diamondLe_of_block, Jacobi.diamondLe_measured}
+\leanok
+\uses{def:fourier, def:measure}
+We have $\FT^3=\FT^\dagger$. Two isometries $X$ and $Y$ with $\|X-Y\|\le\delta$ give maps $\rho\mapsto X\rho X^\dagger$ and $\rho\mapsto Y\rho Y^\dagger$ with at most the distance $2\delta$ in diamond norm. A unitary matrix whose block is within $\delta$ of a unitary matrix $G$ gives, with its ancillas in $|0\rangle$ at the beginning and discarded at the end, a channel within $2\sqrt{2\delta}$ of $\rho\mapsto G\rho G^\dagger$ in diamond norm. If a circuit with measurements implements the Fourier transform with error $\eps$ in diamond norm, then a circuit in which we replace each of $f$ Fourier transforms by this circuit, with its own ancillas, has at most the distance $f\eps$ in diamond norm from the circuit with exact Fourier transforms.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{def:exact}
+We exchange one Fourier transform at a time, as in Lemma~\ref{lem:approx-fourier}, but with channels. Maps that preserve the trace do not increase the trace norm, and the reset of the ancillas of one Fourier transform commutes with the other parts. The general facts on channels are in the file \Lean{Jacobi/Channels.lean}.
+\end{proof}
+
+\begin{lemma}[Corollary 2 (b) from the Fourier transform of linear size]\label{lem:linear-count}
+\lean{Jacobi.LinearFourier.operation_count, Jacobi.LinearFourier.operation_count_fixed}
+\leanok
+\uses{def:linear, def:transform}
+If the Fourier transform has linear size (Definition~\ref{def:linear}), then the statement of Corollary~\ref{cor:gates-b} holds.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:exists-exact, lem:exacton, lem:measured}
+In the circuit of Theorem~\ref{thm:main}, we write each inverse Fourier transform as three Fourier transforms, and we replace each of the at most $3M$ Fourier transforms by the circuit of Definition~\ref{def:linear} with the error $\eps/(6(M+1))$. Lemma~\ref{lem:measured} bounds the error. The manuscript writes each inverse as a Fourier transform followed by the map $|\kappa\rangle\mapsto|-\kappa\bmod2N\rangle$, which changes only the constant.
+\end{proof}
+
+\begin{theorem}[The Fourier transform without measurements of Mele, Eisert and Bittel]\label{thm:meb}
+There is a constant $C$ such that for all $n\ge1$, all $k$ and all $\eps\ge2^{-k}$, there is a list of at most $C(n+k)$ gates $H$, $T$ and CNOT on $n$ wires for the data and on some ancillas, whose matrix, with the ancillas in $|0\rangle$, differs from the Fourier transform on $n$ qubits by at most $\eps/2$ in operator norm. The theorem also bounds the number of ancillas, and it states the same for a controlled Fourier transform.
+\end{theorem}
+
+\begin{proof}
+See Ref.~\cite{MEB26b}. Mele, Eisert and Bittel also proved this theorem in Lean, as the theorem \Lean{UnitaryQFT.Preprocessing.Generate.uniform} in their repository.
+\end{proof}
+
+\begin{remark}
+This theorem and its proof are the work of Antonio Anna Mele, Jens Eisert and Lennart Bittel~\cite{MEB26b}. Their Lean proof is in the folder \Lean{measurement-free/lean/UnitaryQFT} of the repository \url{https://github.com/AntMele/linear-qft}, and its files import the folder \Lean{adaptive/LinearQFT}. It is written for Lean 4.24.0. We ported the 657 files that this theorem needs to Lean 4.37.1, and with them, we also proved Lemmas~\ref{lem:joint} and~\ref{lem:meb-linear} in Lean. With these files, the proof of Corollary~\ref{cor:gates-b} depends only on the three standard axioms.
+
+Their repository has no license for these files (only nine files from CSLib Frontier are under the Apache License 2.0). So the ported files are not in this repository yet: their publication needs the permission of Mele, Eisert and Bittel. For this reason, this theorem, the next two lemmas and Corollary~\ref{cor:gates-b} have no Lean declarations here.
+\end{remark}
+
+\begin{lemma}[From the gates of Mele, Eisert and Bittel to our circuits]\label{lem:joint}
+\uses{def:exact, def:measure}
+The gates $H$, $T$ and CNOT of Theorem~\ref{thm:meb} are gates in the sense of Definition~\ref{def:circuit}, and a list of them has the same matrix as our circuit, up to the order of the basis. Their Fourier transform is our Fourier transform, and their data start on the first $m$ wires with the other wires in $|0\rangle$, as in our circuits. If the error in operator norm with the ancillas in $|0\rangle$ is at most $\eps/2$, then the circuit, read as a circuit with measurements without any measurement, implements the Fourier transform with error $\eps$ in diamond norm.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:measured}
+The translation is a direct calculation with the matrices of the three gates and with the binary digits of the labels. For the last claim, the circuit with its ancillas in $|0\rangle$ and the Fourier transform with the same ancillas are two isometries at the distance $\eps/2$, so Lemma~\ref{lem:measured} gives the distance $\eps$ in diamond norm, and the partial trace over the ancillas does not increase it.
+\end{proof}
+
+\begin{lemma}[The Fourier transform has linear size]\label{lem:meb-linear}
+\uses{def:linear}
+The Fourier transform has linear size in the sense of Definition~\ref{def:linear}, with the constant $K=3C$, where $C$ is the constant of Theorem~\ref{thm:meb}.
+\end{lemma}
+
+\begin{proof}
+\uses{thm:meb, lem:joint}
+Given $\eps$, we take $k\le\log\frac1\eps+1$ with $2^{-k}\le\eps$. Theorem~\ref{thm:meb} and Lemma~\ref{lem:joint} give a circuit with at most $C(m+k)\le3C\big(m+\log^3\frac m\eps\big)$ gates and the error $\eps$ in diamond norm.
+\end{proof}
+
+\begin{proof}[Proof of Corollary 2 (b)]
+\proves{cor:gates-b}
+\uses{lem:linear-count, lem:meb-linear}
+This is Lemma~\ref{lem:linear-count} with Lemma~\ref{lem:meb-linear}.
+\end{proof}
+
+\section{The lower bound}
+
+\begin{lemma}[The first row of $V$]\label{lem:first-row}
+\lean{Jacobi.exists_first_row_ge, Jacobi.exists_first_row}
+\leanok
+\uses{def:main-part}
+Let $\alpha,\beta>-1$. There is a constant $c>0$ such that for all $n$ and every bit $b$ of the labels, the labels whose bit $b$ is one have a total weight of at least $c$ in the first row of $V$:
+\[\sum_{j:\ \text{bit } b\text{ of } j\text{ is }1}V_{0j}^2\ge c .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:positions, thm:signal-c}
+For large $N$, $V_{0j}^2\ge c/N$ for all labels with $\ell_j\ge N/4$, by Theorem~\ref{thm:signal-c} and Lemma~\ref{lem:positions}. A quarter of all labels have the bit $b$ equal to one and lie in this range. For small $N$, all entries of the first row are positive.
+\end{proof}
+
+\begin{lemma}[A wrong value of a qubit]\label{lem:wrong}
+\lean{Jacobi.wrong, Jacobi.exists_wrong}
+\leanok
+\uses{def:circuit, def:transform}
+Let $\alpha,\beta>-1$. Consider the input state with the amplitudes $V_{kj}$ for a fixed degree $k$, whose exact output is $|k\rangle$. There is a constant $c>0$ such that for every qubit $q$ and every bit $b$ of the output, there is a degree $k$ for which the qubit $q$ has the wrong value for the bit $b$ in the input state with a probability of at least $c$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:first-row, lem:orthogonal}
+We take $k=0$ or a degree whose bit $b$ differs, and we use Lemma~\ref{lem:first-row}.
+\end{proof}
+
+\begin{lemma}[A qubit without a gate]\label{lem:untouched}
+\lean{Jacobi.Fixes, Jacobi.prob, Jacobi.prob_channel, Jacobi.DiamondLe.norm_prob_sub_le, Jacobi.wrong_le_of_norm, Jacobi.wrong_le_of_diamond}
+\leanok
+\uses{def:measure, lem:wrong}
+If no gate acts on the qubit $o_b$ of the output, then the probability of a wrong value in Lemma~\ref{lem:wrong} is at most $2\eps$ for a circuit with the error $\eps$ in operator norm, and at most $\eps$ for a circuit with measurements and the error $\eps$ in diamond norm.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The measurement of an untouched qubit gives the same probabilities at the beginning and at the end. At the end, the output is close to $|k\rangle$, in which the bit $b$ has its right value.
+\end{proof}
+
+\begin{lemma}[Gates on all output qubits]\label{lem:three}
+\lean{Jacobi.div_three_le_gateCount}
+\leanok
+\uses{def:measure}
+If gates act on all $n$ qubits of the output, then there are at least $n/3$ gates, because a gate acts on at most three qubits.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The set of touched qubits is the union of the sets of at most three qubits of the gates.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 3]
+\proves{prop:lower}
+\leanok
+\uses{lem:three, lem:untouched}
+Let $\eps_0$ be smaller than $c/2$, where $c$ is the constant of Lemma~\ref{lem:wrong}. If a qubit of the output had no gate, then Lemma~\ref{lem:untouched} would bound the probability of a wrong value by $2\eps<c$, which contradicts Lemma~\ref{lem:wrong}. So gates act on all qubits of the output, and Lemma~\ref{lem:three} gives at least $n/3$ gates.
+\end{proof}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About this blueprint</title>
+<link rel="next" href="chap-setting.html" title="The transform and its cost" />
+<link rel="prev" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="up" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000002">1 About this blueprint</h1>
+<p>In this blueprint, we describe the Lean proof of the main results of the manuscript <em>Quantum Jacobi transforms from a constant number of Fourier transforms</em>. The chapters follow the sections of the manuscript and its appendices. The only exception is the constant factor (Section 3.3 of the manuscript), which comes after the circuit (Section 4) here, because its proof uses the circuit. For each definition and each result, we give the Lean declarations that state it. In the web version, each of these names links to its place in the Lean source. If a result is one of the manuscript, then its title gives its number there, such as “Theorem 1 of the manuscript”. The other results are steps of the Lean proof. Their statements are often a little different from the lemmas in the appendices of the manuscript, because the Lean proof sometimes takes a different route. </p>
+<h4 id="a0000000003">The dependency graph.</h4>
+<p> The arrows of the dependency graph come from the Lean proofs themselves. We computed them with a short Lean program (<span class="ttfamily">blueprint/deps/Deps.lean</span>), which goes through the constants in each declaration. There is an arrow from \(A\) to \(B\) if the Lean statement or the Lean proof of \(B\) uses \(A\), directly or through declarations that do not appear in this blueprint. In the graph, we leave out an arrow from \(A\) to \(B\) if the graph already contains a path from \(A\) to \(B\) through other nodes. In the lists of uses at the statements and the proofs, we keep more of the arrows: there, we leave out a node only if another node of the same statement or proof uses it. We explain in the file <span class="ttfamily">blueprint/deps/README.md</span> how to compute the graph again. </p>
+<h4 id="a0000000004">What is checked.</h4>
+<p> All Lean files compile with Lean 4.37.1 and Mathlib v4.37.1, without <span class="ttfamily">sorry</span>. Each main theorem depends only on the three standard axioms <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span> and <span class="ttfamily">Quot.sound</span>. When Lean compiles the file <span class="ttfamily">Jacobi.lean</span>, it prints these axioms for every main theorem. The statements of the main theorems are the statements of the manuscript, except that Corollary 2 (b) has a hypothesis in this repository (see the next paragraph). In the file <span class="ttfamily">README.md</span> of the Lean project, we explain how each of them is written in Lean. </p>
+<h4 id="a0000000005">The Fourier transform of linear size.</h4>
+<p> For Corollary 2 (b), we need a Fourier transform of linear size, such as the one of Antonio Anna Mele, Jens Eisert and Lennart Bittel&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26" >3</a>
+	, 
+	<a href="chap-product.html#MEB26b" >4</a>
+	]
+</span>. In this repository, we prove Corollary 2 (b) in Lean from a property of such a Fourier transform (Definition&#160;<a href="chap-counts.html#def:linear">6.4</a> and Lemma&#160;<a href="chap-counts.html#lem:linear-count">6.6</a>), which is a hypothesis of the Lean theorem. Mele, Eisert and Bittel proved their Fourier transform without measurements in Lean (Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a>). We ported their Lean proof to the Lean version of this project, and with it, we also proved the property in Lean (Lemma&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a>). These files are not in this repository yet, because their publication needs the permission of Mele, Eisert and Bittel. So Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a>, Lemmas&#160;<a href="chap-counts.html#lem:joint">6.8</a> and&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a>, and Corollary 2 (b) itself have no Lean declarations here, and they appear as not formalized in the dependency graph. </p>
+<h4 id="a0000000006">What is not formalized.</h4>
+<p> Besides the last step of Corollary 2 (b), two parts of the manuscript are not in the Lean proof. First, by the last sentence of Theorem 1, the classical computation in advance takes \(\mathrm{poly}(n,\log \frac1\varepsilon )\) bit operations. The Lean theorem states only that the circuit exists, and not what it costs to compute its description. Second, the numbers in Table 2 of the manuscript (Section 3.3) come from a numerical calculation. Theorem 6 itself is proved as stated, with its hypothesis on \(\Lambda _N\). </p>
+<h4 id="a0000000007">Notation.</h4>
+<p> Logarithms without a base have base two. We write \(N=2^n\) for the number of nodes, \(\ell _j=\min (j+1,N-j)\) for the distance of the label \(j\) from the nearer end, and \(\| \cdot \| \) for the operator norm of a matrix.  </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-setting.html" title="The transform and its cost"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

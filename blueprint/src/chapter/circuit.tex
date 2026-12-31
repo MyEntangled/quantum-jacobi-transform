@@ -1,0 +1,243 @@
+\chapter{The circuit}\label{chap:circuit}
+
+This chapter follows Section 4 and Appendices D and E of the manuscript, and it proves Theorem 1. One use of a circuit $W$ with one Fourier transform gives a block that is close to $V\sin\frac\pi{2M}$, and exact amplitude amplification with $M$ uses gives $V$.
+
+The Lean proof of one use differs from the manuscript in two places. First, the phase $a_kb_j$ is a bilinear function of the binary digits of the two labels, up to terms of a single label. The Lean proof applies it with phases of single qubits and of pairs of qubits, and it chooses at random which pairs it applies (Lemma~\ref{lem:waves}). The manuscript uses a Taylor series instead (its Lemma 18). Second, the Lean proof computes the entries of the remainder with fixed-point arithmetic from analytic functions of the labels (Section~\ref{sec:digital}), where the manuscript uses tables of polynomials on dyadic blocks (its Proposition 15).
+
+\section{Exact circuits}
+
+\begin{definition}[Exact circuits]\label{def:exact}
+\lean{Jacobi.pad, Jacobi.Exact}
+\leanok
+\uses{def:fourier}
+A matrix $K$ on a set of qubits has an exact circuit with $f$ Fourier transforms on $m$ qubits, at most $g$ further gates and $w$ further qubits if there is a circuit with Fourier transforms on these qubits and on $w$ ancillas with the following properties: it has $f$ Fourier transforms or inverses, at most $g$ further gates, and its exact matrix takes every state $|\varphi\rangle|0\dots0\rangle$ to $(K|\varphi\rangle)|0\dots0\rangle$.
+\end{definition}
+
+\begin{definition}[Layers of controlled gates]\label{def:layers}
+\lean{Jacobi.cond, Jacobi.refls, Jacobi.phases}
+\leanok
+A layer of controlled reflections applies a reflection $AXA^\dagger$, where $X$ is the NOT gate, to each qubit $d_t$ of a register if the Boolean function $f_t$ of the other qubits is one. A layer of controlled phases multiplies by the phase $e^{\ii\varphi}$ of each pair $(f,\varphi)$ of a list if the Boolean function $f$ is one.
+\end{definition}
+
+\begin{lemma}[Two transforms for one; Lemma 17 of the manuscript]\label{lem:cossin}
+\lean{Jacobi.cs, Jacobi.cosSin, Jacobi.cosSin_eq, Jacobi.exact_cosSin}
+\leanok
+\uses{def:exact}
+Let $\mathsf C$ and $\mathsf S$ be the cosine transform and the sine transform of size $N=2^n$. The matrix on $n+1$ qubits that applies $\mathsf C$ if the top qubit is $0$ and $\mathsf S$ if it is $1$ has an exact circuit with one Fourier transform on $n+1$ qubits, at most $21+150n$ further gates, and $2+5n$ further qubits.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{def:layers}
+Before the Fourier transform, a Hadamard gate on the top qubit and CNOT gates from the top qubit to the others prepare the reflected copy of the input. After it, phases $e^{\ii\pi\kappa/2N}$, a negation of the other qubits that is controlled by the top qubit, and a few gates on the top qubit give the two transforms (Lean: \Lean{cosSin\_eq}). The controlled operations are layers of NOT gates and phases, whose controls are computed by chains of OR gates.
+\end{proof}
+
+\begin{remark}
+The Lean proof of Theorem 1 does not use this lemma. There, one use of the circuit contains the Fourier transform on $n+1$ qubits itself, between layers of controlled gates (Definition~\ref{def:onestep}). Only the proof of Theorem 6 uses this lemma.
+\end{remark}
+
+\section{Computations with fixed-point arithmetic}\label{sec:digital}
+
+\begin{definition}[Functions that a circuit can compute]\label{def:good}
+\lean{Jacobi.Setting, Jacobi.Good}
+\leanok
+Let a number $p\ge1$ of digits be given for each size, together with a set of Boolean functions that are available at the beginning. A family of real functions $f$ can be computed if for every $A$ there is a constant $C$ with the following property. The numbers $f(m)$ with $m<Ap$ can be computed with an error of at most $2^{-Ap}$ by a reversible computation of integers. The computation consists of stages of at most $Cp^2$ steps, it has at most $Cp^3$ gates, and it keeps at most $Cp^2$ values at a time.
+\end{definition}
+
+\begin{definition}[Tame functions of a label]\label{def:tame}
+\lean{Jacobi.Tame}
+\leanok
+A family of functions of a label $k$ is tame if, up to an error $2^{-Ap}$, it is the restriction of functions that are analytic and bounded on disks of the radius $2^j/8$ around the labels with $j$ digits, for all labels with more than $\log(Cp)$ digits, and if it is bounded by $2^{Cp}$ on the other labels. For labels with more than $Cp$ digits, it is moreover close to a constant.
+\end{definition}
+
+\begin{lemma}[Tame functions can be computed]\label{lem:tame}
+\lean{Jacobi.Tame.good}
+\leanok
+\uses{def:good, def:tame}
+If the leading digits of a label and its number of digits are available, then every tame family of functions of this label can be computed in the sense of Definition~\ref{def:good}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+On each class of labels with the same number of digits and the same leading digits, we evaluate a power series of the analytic function with fixed-point arithmetic. Labels with many digits use the constant.
+\end{proof}
+
+\begin{lemma}[The signal at the nodes can be computed; analogue of Proposition 15 of the manuscript]\label{lem:signal-good}
+\lean{Jacobi.good_Fs, Jacobi.good_near, Jacobi.Pair.signal}
+\leanok
+\uses{def:good, def:rodrigues, def:S, def:nodes}
+Let $\alpha,\beta>-1$. For pairs of a degree $k<2^{n+1}$ and a label $i<2^n$ whose product is not far from $2^{n+1}$, the values $S_k(\theta_i)$ of the weighted polynomials at the nodes can be computed in the sense of Definition~\ref{def:good}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:positions, lem:tame}
+The node $\theta_i$ is an analytic function of the label, which we obtain from the equation of Theorem~\ref{thm:signal-b} by finitely many steps of an iteration. For large products $k\sin\theta_i$, we use the series of the signal in powers of $1/(k\sin\theta_i)$ (Lean: \Lean{good\_Fs}). Near the ends, we use the hypergeometric series of the polynomial (Lean: \Lean{good\_near}).
+\end{proof}
+
+\begin{lemma}[A computation cannot tell some inputs apart]\label{lem:agree}
+\lean{Jacobi.Agree, Jacobi.Good.agree}
+\leanok
+\uses{def:good}
+Let $f$ be a family of functions that can be computed. There is a constant $C$ such that $|f(x)-f(x')|\le2/2^{Ap}$ for all inputs $x$ and $x'$ on which the available functions of the computation agree.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The computation reads only the available functions, so it gives the same result for $x$ and $x'$. Both results are close to the true values.
+\end{proof}
+
+\section{One use of the circuit}
+
+\begin{lemma}[The remainder in terms of the sizes of the labels]\label{lem:Rn}
+\lean{Jacobi.Rn, Jacobi.exists_Rn_bound}
+\leanok
+\uses{def:F, def:S, def:main-part}
+Let $\alpha,\beta>-1$. There are constants $\gamma,C>0$ such that for all $m\ge1$, all degrees $k<2^{m+1}$ and all positions $i<2^m$,
+\[\sqrt{2^{m+1}}\;|R_{ki}|\le C\,2^{-q/2}\,2^{-\gamma|q|},\qquad q=\mathrm{size}(k)+\mathrm{size}(i)-(m+1),\]
+where $\mathrm{size}$ is the number of binary digits. The same holds for the reflected labels $N-1-i$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:remainder}
+This is Theorem~\ref{thm:remainder} with $d_k\approx2^{\mathrm{size}(k)}$ and $\ell_j\approx2^{\mathrm{size}(i)}$.
+\end{proof}
+
+\begin{lemma}[The wave part]\label{lem:waves}
+\lean{Jacobi.twist, Jacobi.exists_waves}
+\leanok
+\uses{def:fourier, def:main-part}
+Let $\alpha,\beta>-1$. There is a constant $C\ge0$ such that for all $n$ and $p$, there is a set $S$ of at most $(p+1)^2$ pairs of a qubit of the degree and a qubit of the label with the following property. The main part $L$ differs by at most $C/2^p$ in operator norm from the sum over the two reflections of the label of the Fourier transform on $n+1$ qubits, with phases on single qubits and with the phases $\pm a_ub_t$ on the pairs $(u,t)$ in $S$. The total weight $\sum_{(u,t)\in S}|a_ub_t|$ of these phases is at most $C$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+We write $a_k$ and $b_j$ as sums over the binary digits of the labels with the signs $\pm1$. Then $a_kb_j$ is a sum of products of two signs. The coefficients decrease geometrically with the positions of the digits, so the pairs outside of $S$ change the matrix by at most $C/2^p$.
+\end{proof}
+
+\begin{definition}[One use for given coins]\label{def:onestep}
+\lean{Jacobi.oneStep}
+\leanok
+\uses{def:layers}
+For given coins, one use of the circuit consists of layers of the kind of Definition~\ref{def:layers}, one Fourier transform on $m+2$ qubits, and further layers, which also contain the phases that the computed digits of the entries control.
+\end{definition}
+
+\begin{lemma}[The mean over the coins]\label{lem:means}
+\lean{Jacobi.average, Jacobi.exists_prep, Jacobi.prob_link, Jacobi.mean_dgt, Jacobi.mean_wave, Jacobi.mean_ends}
+\leanok
+\uses{def:exact, def:onestep, lem:waves}
+One use of the circuit acts on the data and on independent random coins, which are qubits that we prepare with one gate each in a superposition. The block of the circuit is the mean over the states of the coins of the blocks for fixed coins. In the branch for the waves, the mean gives the wave part of Lemma~\ref{lem:waves}, up to a known factor. In the branch for the ends, the coins connect the sizes of the two labels, and further coins select a digit of a number that the circuit computes. The mean is then the rounded entry of the remainder, up to a known factor.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The means are finite sums over the coins, which factor into products over single coins.
+\end{proof}
+
+\begin{lemma}[The gates of one use]\label{lem:step-gates}
+\lean{Jacobi.exact_oneStep, Jacobi.avail_l₅, Jacobi.exact_step}
+\leanok
+\uses{def:exact, def:onestep}
+For all coins together, one use of the circuit of Definition~\ref{def:onestep} has an exact circuit with one Fourier transform, $O(m+p^3)$ further gates and $O(m+p^2)$ further qubits, where the constants do not depend on $m$ and $p$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Each layer is controlled by Boolean functions of the labels. The functions for the sizes and the leading digits of the labels take $O(m)$ gates, and the computation of the digits of the entries takes $O(p^3)$ gates by Definition~\ref{def:good}.
+\end{proof}
+
+\begin{lemma}[One use; analogue of Lemma 19 of the manuscript]\label{lem:step}
+\lean{Jacobi.exists_step}
+\leanok
+\uses{def:exact, def:transform}
+Let $\alpha,\beta>-1$. There is a number $s_0>0$ such that for every $0<s\le s_0$ there is a constant $K$ with the following property. For all $m,p\ge1$, there is a matrix $W$ on at most $K(m+p^2)$ qubits with an exact circuit with one Fourier transform on $m+2$ qubits, at most $K(m+p^3)$ further gates and $K(m+p^2)$ further qubits, whose block satisfies
+\[\big\|\mathrm{block}(W)-s\,V\big\|\le K/2^p\]
+for the transform $V$ of size $N=2^{m+1}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:Rn, lem:signal-good, lem:means, lem:step-gates}
+By Lemma~\ref{lem:means}, the block is a mixture of the two branches with the probabilities $1-P$ and $P$. The first branch gives the wave part, which is close to $L$ by Lemma~\ref{lem:waves}, and the second gives the rounded remainder. The error of the rounded remainder in operator norm follows from Lemma~\ref{lem:Rn} and the Schur test (\Lean{norm\_le\_of\_profile}, \Lean{norm\_sizes\_le}). We choose $P$ such that both branches have the same factor $s$ in front of $L$ and of $R$.
+\end{proof}
+
+\section{Exact amplification}
+
+\begin{lemma}[Exact amplification; Lemma 21 of the manuscript]\label{lem:amplify}
+\lean{Jacobi.amplify, Jacobi.norm_amplify_sub_le, Jacobi.norm_amplify_sub_le_odd}
+\leanok
+Let $V$, $W$ and $E$ be matrices with $V^\dagger V=1$, $W^\dagger W=1$ and $E^\dagger E=1$, let $r\ge0$, and let $(2r+1)\varphi=\frac\pi2$. If $\|E^\dagger WE-\sin\varphi\,V\|\le\eta$, then the block of $r$ rounds of amplitude amplification with the reflection $1-2EE^\dagger$ satisfies
+\[\big\|E^\dagger\big((-1)^r\,\mathrm{amp}_r(W)\big)E-V\big\|\le13^r\,\eta .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $\eta=0$, the rounds rotate by the angle $2\varphi$ in each of the invariant planes, as in the manuscript. For $\eta>0$, the error grows by at most a factor of $13$ in each round.
+\end{proof}
+
+\begin{lemma}[The gates of the amplification]\label{lem:amplify-gates}
+\lean{Jacobi.exact_reflection, Jacobi.Exact.amplify}
+\leanok
+\uses{def:exact, lem:amplify}
+The reflection about the states in which all ancillas are in $|0\rangle$ has an exact circuit without Fourier transforms. If $W$ has an exact circuit with one Fourier transform and $g$ further gates, then $r$ rounds of the amplification have an exact circuit with $2r+1$ Fourier transforms and at most $(2r+1)g+2rg'$ further gates, where $g'$ is the number of gates of the reflection.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The inverse of an exact circuit is the reversed list of the inverse elements. The rounds are products of such circuits.
+\end{proof}
+
+\section{The proof of Theorem 1}
+
+\begin{definition}[Exact circuits on a set of sizes]\label{def:exacton}
+\lean{Jacobi.ExactOn}
+\leanok
+\uses{def:exact, def:transform}
+Let $\mathcal N$ be a set of sizes. We say that $V$ has exact circuits with $M$ Fourier transforms on $\mathcal N$ with the constant $K$ if for all $m,p\ge1$ with $2^{m+1}\in\mathcal N$, there is a matrix $U$ on at most $K(m+p^2)$ qubits with an exact circuit with $M$ Fourier transforms on $m+2$ qubits, at most $K(m+p^3)$ further gates and $K(m+p^2)$ further qubits, whose block is within $K/2^p$ of $V$ of the size $2^{m+1}$.
+\end{definition}
+
+\begin{lemma}[Exact circuits for all sizes]\label{lem:exists-exact}
+\lean{Jacobi.exists_exact}
+\leanok
+\uses{def:exacton}
+Let $\alpha,\beta>-1$. There are numbers $M$ and $K$ such that $V$ has exact circuits with $M$ Fourier transforms on the set of all sizes with the constant $K$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:step, lem:amplify-gates}
+We choose an odd $M=2r+1$ with $\sin\frac\pi{2M}\le s_0$, and we apply Lemma~\ref{lem:step} with $s=\sin\frac\pi{2M}$, Lemma~\ref{lem:amplify} and Lemma~\ref{lem:amplify-gates}.
+\end{proof}
+
+\begin{lemma}[Approximate Fourier transforms]\label{lem:approx-fourier}
+\lean{Jacobi.norm_runWith_sub_le}
+\leanok
+\uses{def:exact}
+If $G$ is an approximate Fourier transform with error $\eps'$, then the matrix of a circuit in which $G$ implements the Fourier transforms differs from its exact matrix, on the states with the ancillas of $G$ in $|0\rangle$, by at most the number of Fourier transforms times $\eps'$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+We exchange one Fourier transform at a time. The other elements are unitary, so each exchange adds at most $\eps'$.
+\end{proof}
+
+\begin{lemma}[From exact circuits to circuits with error $\eps$]\label{lem:exacton}
+\lean{Jacobi.ExactOn.circuit, Jacobi.ExactOn.implements}
+\leanok
+\uses{def:exacton}
+If $V$ has exact circuits with $M$ Fourier transforms on $\mathcal N$, then there is a constant $C>0$ such that for all $n\ge2$ with $2^n\in\mathcal N$ and all $0<\eps\le\frac14$, the following holds. There is a circuit with $M$ Fourier transforms on $n+1$ qubits, at most $C\big(n+\log^3\frac1\eps\big)$ further gates and $C\big(n+\log^2\frac1\eps\big)$ ancillas, which implements $V$ with error $\eps$ whenever each Fourier transform is implemented with error $\eps/C$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:approx-fourier}
+We take $p$ of the order of $\log\frac1\eps$, so that the exact circuit has the error $\eps/2$. By Lemma~\ref{lem:approx-fourier}, the approximate Fourier transforms add at most $M\eps/C\le\eps/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\proves{thm:main}
+\leanok
+\uses{lem:exists-exact, lem:exacton}
+This follows from Lemma~\ref{lem:exists-exact} and Lemma~\ref{lem:exacton} with the set of all sizes.
+\end{proof}

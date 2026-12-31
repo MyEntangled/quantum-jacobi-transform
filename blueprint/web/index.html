@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</title>
+<link rel="next" href="sect0001.html" title="About this blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<div class="titlepage">
+<h1>Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</h1>
+<p class="authors">
+<span class="author">[AUTHORS]</span>
+</p>
+</div>
+
+</div> <!--main-text -->
+<nav class=local_toc>
+<ul>
+  <li>	
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+  </li>
+  <li>	
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+  </li>
+  <li>	
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+  </li>
+  <li>	
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+  </li>
+  <li>	
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+	<ul>
+		   <li>	
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+  </li>
+  <li>	
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+  </li>
+  <li>	
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+	<ul>
+		   <li>	
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+  </li>
+  <li>	
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+  </li>
+  <li>	
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+	<ul>
+		   <li>	
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+  </li>
+  <li>	
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+  </li>
+  <li>	
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+	<ul>
+		   <li>	
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+  </li>
+  <li>	
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+  </li>
+  <li>	
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+  </li>
+  <li>	
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+  </li>
+  <li>	
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+	<ul>
+		   <li>	
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+  </li>
+  <li>	
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+  </li>
+  <li>	
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+  </li>
+  <li>	
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+  </li>
+</ul>
+</nav>
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0001.html" title="About this blueprint"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

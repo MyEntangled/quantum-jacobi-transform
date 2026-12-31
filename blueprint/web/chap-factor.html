@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The constant factor</title>
+<link rel="next" href="chap-product.html" title="The product formula" />
+<link rel="prev" href="chap-counts.html" title="Gate counts and the lower bound" />
+<link rel="up" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:factor">7 The constant factor</h1>
+
+<p>This chapter follows Section 3.3 and Appendix F of the manuscript, and it proves Theorem 6. The number \(M\) of Fourier transforms follows from the smallest normalization \(\Lambda _N\) that the choices in one use of the circuit allow. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lambda">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">7.1</span>
+    <span class="definition_thmtitle">The smallest normalization</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#def:lambda">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.lab" class="lean_decl">Jacobi.lab</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Rp" class="lean_decl">Jacobi.Rp</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.AdmissibleWith" class="lean_decl">Jacobi.AdmissibleWith</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Admissible" class="lean_decl">Jacobi.Admissible</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.LambdaN" class="lean_decl">Jacobi.LambdaN</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Write the label \(j\) as a pair \((e,i)\) of an end \(e\in \{ 0,1\} \) and a position \(i{\lt}N/2\), with \(j=i\) for \(e=0\) and \(j=N-1-i\) for \(e=1\), and let \(R'_{k,\sigma i}=\big(R_{k,(0,i)}+(-1)^\sigma R_{k,(1,i)}\big)/\sqrt2\). A number \(\Lambda \) is admissible if there are vectors \(X(k)=(X^s_c(k))\) and \(Y(j)=(Y^s_c(j))\), whose index \(c\) runs through a finite or countable set and which have finite norms, and nonnegative numbers \(P_k(\sigma ,i)\) and \(Q_{\sigma i}(k)\), such that </p>
+<div class="displaymath" id="a0000000113">
+  \begin{align*} & \textstyle \sum _cX^0_c(k)Y^0_c(j)=\cos (a_kb_j),\qquad \sum _cX^1_c(k)Y^1_c(j)=-\sin (a_kb_j),\qquad |R’_{k,\sigma i}|\le \sqrt{P_k(\sigma ,i)\, Q_{\sigma i}(k)},\\ & \textstyle \| X(k)\| ^2+\sum _{\sigma ,i}P_k(\sigma ,i)\le \Lambda ,\qquad \| Y(e,i)\| ^2+\sum _kQ_{\sigma i}(k)\le \Lambda \end{align*}
+</div>
+<p> for all degrees \(k\), labels \(j=(e,i)\) and signs \(\sigma \). The smallest normalization \(\Lambda _N(\alpha ,\beta )\) is the infimum of all admissible numbers. These are the conditions of the phase encoding (eq:phaseenc) and of the lemma on one use (eq:budget) in the manuscript. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:fin">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.2</span>
+    <span class="lemma_thmtitle">Finitely many indices are enough</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:fin">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000114"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#def:lambda">Definition 7.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.AdmissibleFin" class="lean_decl">Jacobi.AdmissibleFin</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.AdmissibleFin.admissible" class="lean_decl">Jacobi.AdmissibleFin.admissible</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.AdmissibleWith.nat" class="lean_decl">Jacobi.AdmissibleWith.nat</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.AdmissibleWith.fin" class="lean_decl">Jacobi.AdmissibleWith.fin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If \(\Lambda \) is admissible with a countable set of indices, then \(\Lambda +\varsigma \) is admissible with a finite set of indices, for every \(\varsigma {\gt}0\). Conversely, a finite set of indices is a special case. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000114">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>We number the indices with the natural numbers, keep the first terms of each sum, and write the rest of the sums with \(N\) new indices. The manuscript makes the same reduction with an orthogonal projection, in the remark after eq:phaseenc. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:lambda">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.3</span>
+    <span class="lemma_thmtitle">The infimum is a real number</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:lambda">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000115"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#lem:fin">Lemma 7.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_admissible" class="lean_decl">Jacobi.exists_admissible</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.LambdaN_le" class="lean_decl">Jacobi.LambdaN_le</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_admissible_lt" class="lean_decl">Jacobi.exists_admissible_lt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For every \(N\), some number is admissible. For \(N\ge 1\), the admissible numbers are bounded from below by \(0\), so every admissible number is at least \(\Lambda _N\). For every \(\varsigma {\gt}0\), some number below \(\Lambda _N+\varsigma \) is admissible with finitely many indices. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000115">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The simplest choice is admissible: \(X(k)\) is the unit vector with the index \(k\), the vector \(Y(j)\) has the entries \(\cos (a_cb_j)\) and \(-\sin (a_cb_j)\) for the indices \(c{\lt}N\), and \(P=Q=|R'|\). Every admissible number is at least the sum of the nonnegative terms for one degree. The last claim follows from Lemma&#160;<a href="chap-factor.html#lem:fin">7.2</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:groups">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.4</span>
+    <span class="lemma_thmtitle">Groups of phases; Steps 3 to 5 of Appendix F</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:groups">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000116"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Enc" class="lean_decl">Jacobi.Enc</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.ssq" class="lean_decl">Jacobi.ssq</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_group_enc" class="lean_decl">Jacobi.exists_group_enc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \(X,Y\) encode a phase \(\varphi _{kj}\) with finitely many indices. Let the degrees fall into groups \(g(k)\) and the labels into groups \(h(j)\), and let \(\Phi _{gh}\) be a phase with \(|\Phi _{g(k)h(j)}-\varphi _{kj}|\le \delta \). Then there are vectors \(X'_g\) and \(Y'_h\) with at most \(4|\Gamma |(|\Gamma |+1)\) indices, where \(\Gamma \) is the set of groups of degrees, that encode \(\Phi \) exactly, and whose squared norms are at most \(1+2\sqrt{|\Gamma |}\, \delta \) times the squared norms of \(X(k)\) and \(Y(j)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000116">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>In each group, we take a degree with the smallest norm. We project the vectors on the span of the chosen ones, and we correct the phase with a shift. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:classes">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.5</span>
+    <span class="lemma_thmtitle">Weights that are constant on classes; Steps 1, 2 and 6 of Appendix F</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:classes">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000117"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#def:lambda">Definition 7.1</a></li>
+          
+          <li><a href="chap-circuit.html#lem:Rn">Lemma 5.9</a></li>
+          
+          <li><a href="chap-circuit.html#lem:agree">Lemma 5.8</a></li>
+          
+          <li><a href="chap-circuit.html#lem:signal-good">Lemma 5.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.keyD" class="lean_decl">Jacobi.keyD</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.keyP" class="lean_decl">Jacobi.keyP</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.class_weights" class="lean_decl">Jacobi.class_weights</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) and \(\varepsilon {\gt}0\). Let the degrees and the positions fall into classes by their numbers of digits and their leading digits, and let \(P,Q\) satisfy \(|R'_{k,\sigma i}|\le \sqrt{P_k(\sigma ,i)Q_{\sigma i}(k)}\). In a window of pairs of classes, there are weights that depend only on the classes, whose product is the remainder at the smallest labels of the classes times the square root of the sizes of the classes, and whose sums exceed the averages of the sums of \(P\) and \(Q\) over the classes by at most \(2\varepsilon \, 2^{C_0}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000117">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Lemma&#160;<a href="chap-circuit.html#lem:agree">5.8</a>, the remainder varies little on the classes in the window, because the computation of the remainder reads only the sizes and the leading digits of the labels. The Cauchy–Schwarz inequality then gives the bound on the averages, as in Step 2 of the manuscript. This replaces the bound on derivatives in the lemma on the slow variation of the remainder (Lemma 14 of the manuscript). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:step6">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.6</span>
+    <span class="lemma_thmtitle">One step of Theorem 6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:step6">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000118"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#def:lambda">Definition 7.1</a></li>
+          
+          <li><a href="chap-circuit.html#def:exact">Definition 5.1</a></li>
+          
+          <li><a href="chap-factor.html#lem:classes">Lemma 7.5</a></li>
+          
+          <li><a href="chap-factor.html#lem:lambda">Lemma 7.3</a></li>
+          
+          <li><a href="chap-factor.html#lem:groups">Lemma 7.4</a></li>
+          
+          <li><a href="chap-circuit.html#lem:step-gates">Lemma 5.13</a></li>
+          
+          <li><a href="chap-circuit.html#lem:means">Lemma 5.12</a></li>
+          
+          <li><a href="chap-circuit.html#lem:cossin">Lemma 5.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.T6.exists_step6" class="lean_decl">Jacobi.T6.exists_step6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\), \(s{\gt}0\), \(\Lambda _0{\lt}1/s\), and let \(\mathcal N\) be a set of sizes with \(\Lambda _N\le \Lambda _0\) for all \(N\in \mathcal N\). There is a constant \(K\) such that for all \(m,p\ge 1\) with \(2^{m+1}\in \mathcal N\), there is a matrix \(W\) on at most \(K(m+p^2)\) qubits with an exact circuit with one Fourier transform on \(m+2\) qubits, at most \(K(m+p^3)\) further gates and \(K(m+p^2)\) further qubits, whose block is within \(K/2^p\) of \(s\, V\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000118">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The step is \(U_L^\dagger \, \mathcal M\, U_R\). In one branch, \(\mathcal M\) is the cosine-sine transform of Lemma&#160;<a href="chap-circuit.html#lem:cossin">5.3</a>, and \(U_R\) and \(U_L\) prepare one-hot registers with the amplitudes of the encodings of Lemma&#160;<a href="chap-factor.html#lem:groups">7.4</a> and the weights of Lemma&#160;<a href="chap-factor.html#lem:classes">7.5</a>. The groups of the phase come from the top digits of the labels, and the rest of the phase is applied with rotations that are controlled by single digits. In the other branch, \(\mathcal M\) is the step of Lemma&#160;<a href="chap-circuit.html#lem:step">5.14</a>, which adds the difference between the remainder and its values on the classes. The Lean proof differs from the manuscript in these details, which are not needed for the text. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:exact6">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.7</span>
+    <span class="lemma_thmtitle">Exact circuits with \(M\) Fourier transforms</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#lem:exact6">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000119"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#def:lambda">Definition 7.1</a></li>
+          
+          <li><a href="chap-circuit.html#def:exacton">Definition 5.17</a></li>
+          
+          <li><a href="chap-factor.html#lem:step6">Lemma 7.6</a></li>
+          
+          <li><a href="chap-circuit.html#lem:amplify-gates">Lemma 5.16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_exact6" class="lean_decl">Jacobi.exists_exact6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\), let \(M\) be odd, let \(\Lambda _0{\lt}1/\sin \frac\pi {2M}\), and let \(\Lambda _N\le \Lambda _0\) for all \(N\in \mathcal N\). Then \(V\) has exact circuits with \(M\) Fourier transforms on \(\mathcal N\) (Definition&#160;<a href="chap-circuit.html#def:exacton">5.17</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000119">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Lemma&#160;<a href="chap-factor.html#lem:step6">7.6</a> with \(s=\sin \frac\pi {2M}\), Lemma&#160;<a href="chap-circuit.html#lem:amplify">5.15</a> with \(M=2r+1\), and Lemma&#160;<a href="chap-circuit.html#lem:amplify-gates">5.16</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:factor">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">7.8</span>
+    <span class="theorem_thmtitle">The constant factor; Theorem 6 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-factor.html#thm:factor">#</a>
+    
+    <a class="icon proof" href="chap-factor.html#a0000000120"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-factor.html#def:lambda">Definition 7.1</a></li>
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+          <li><a href="chap-factor.html#lem:exact6">Lemma 7.7</a></li>
+          
+          <li><a href="chap-circuit.html#lem:exacton">Lemma 5.20</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.constant_factor" class="lean_decl">Jacobi.constant_factor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) be real, let \(M\ge 3\) be odd, and let \(\mathcal N\) be a set of sizes \(N=2^n\ge 4\) with </p>
+<div class="displaymath" id="a0000000121">
+  \[ \sup _{N\in \mathcal N}\Lambda _N(\alpha ,\beta ){\lt}\frac1{\sin \frac\pi {2M}} . \]
+</div>
+<p> There is a constant \(C\) such that for all \(N\in \mathcal N\) and \(0{\lt}\varepsilon \le \frac14\), the Jacobi transform \(V(\alpha ,\beta )\) has a circuit with error \(\varepsilon \) that consists of \(M\) Fourier transforms on \(n+1\) qubits or their inverses and of at most \(C\big(n+\log ^3\frac1\varepsilon \big)\) further gates. It is enough to implement each Fourier transform with an error of \(\varepsilon /C\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000120">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Lemma&#160;<a href="chap-factor.html#lem:exact6">7.7</a> and Lemma&#160;<a href="chap-circuit.html#lem:exacton">5.20</a>. In Lean, the condition on the supremum is written as the existence of a number \(\Lambda _0{\lt}1/\sin \frac\pi {2M}\) with \(\Lambda _N\le \Lambda _0\) for all \(N\in \mathcal N\), which is equivalent. The proof does not need \(M\ge 3\), but the hypothesis is kept, so that the statement is the one of the manuscript. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-counts.html" title="Gate counts and the lower bound"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-product.html" title="The product formula"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+\chapter{The product formula}\label{chap:product}
+
+This chapter follows Section 5 and Appendix G of the manuscript, and it proves Theorem 7. Along a path of the parameters, the change of the transform splits exactly into a flow on the degrees and a flow on the nodes.
+
+\begin{definition}[Paths and flows]\label{def:path-flow}
+\lean{Jacobi.cosineTransform, Jacobi.IsPath, Jacobi.IsFlow}
+\leanok
+The cosine transform $\mathsf C$ has the entries $1/\sqrt N$ for $k=0$ and $\sqrt{2/N}\cos\big(\pi k(j+\frac12)/N\big)$ for $k\ge1$. A path $s\mapsto(\alpha(s),\beta(s))$, $0\le s\le1$, lies in $(-1,\infty)^2$, starts at $(-\frac12,-\frac12)$, is continuous, and has one continuous derivative on each of finitely many closed pieces. A flow of a family of maps $\Phi_s$ is a continuous function $U$ on $[0,1]$ with $U(0)=1$ and $U'(s)=\Phi_s(U(s))$ for all $s$ in $(0,1)$ except finitely many.
+\end{definition}
+
+\begin{definition}[The generators of the two flows]\label{def:generators}
+\lean{Jacobi.gdeg, Jacobi.Gdeg, Jacobi.gnode, Jacobi.Gnode}
+\leanok
+\uses{def:numbers, def:nodes}
+Let $\alpha',\beta'$ be the derivatives of the path at $s$. The generator of the degree flow is the antisymmetric matrix with the entries
+\[(\Gdeg)_{kl}=\frac12\Big(\alpha'\,\frac{p_l(1)}{p_k(1)}+(-1)^{k-l}\,\beta'\,\frac{\tilde p_l(1)}{\tilde p_k(1)}\Big)\Big(\frac1{k-l}+\frac1{k+l+2\rho}\Big)\qquad(k>l),\]
+where $\tilde p$ are the orthonormal polynomials with the parameters exchanged. Let $\vartheta_i(s)$ be the angles of the nodes along the path. The generator of the node flow is the antisymmetric matrix with the entries
+\[(\Gnode)_{ij}=-\frac{(-1)^{i-j}}4\Big((\vartheta_i'+\vartheta_j')\cot\frac{\vartheta_i-\vartheta_j}2+(\vartheta_j'-\vartheta_i')\cot\frac{\vartheta_i+\vartheta_j}2\Big)\qquad(i\neq j)\]
+and zeros on the diagonal.
+\end{definition}
+
+\begin{lemma}[The generators are antisymmetric]\label{lem:antisymmetric}
+\lean{Jacobi.transpose_Gdeg, Jacobi.transpose_Gnode}
+\leanok
+\uses{def:generators}
+$\Gdeg^{\mathsf T}=-\Gdeg$ and $\Gnode^{\mathsf T}=-\Gnode$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+By the definitions.
+\end{proof}
+
+\begin{lemma}[The derivative of the polynomials at a node]\label{lem:node-derivative}
+\lean{Jacobi.derivative_P_node_pos, Jacobi.sqrt_lam_mul, Jacobi.kernel_node}
+\leanok
+\uses{def:nodes, def:rodrigues}
+Let $\alpha,\beta>-1$. For every node $j$, $(-1)^jP_N'(x_j)>0$ and $\sqrt{\lambda_j}\,P_N'(x_j)\sin\theta_j=(-1)^j\sqrt{2\nu h_N}$. For two different nodes $i\neq j$,
+\[\sqrt{\lambda_i\lambda_j}\;\Big(\sum_{k<N}p_k(x_i)\,p_k'(x_j)\Big)\,(x_j-x_i)\,\sin\theta_j=(-1)^{i}(-1)^{j}\sin\theta_i .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:gauss}
+The sign of $P_N'(x_j)$ alternates, because $P_N$ is a positive multiple of $\prod_i(x-x_i)$ and the nodes decrease. The quantity $\lambda_jP_N'(x_j)^2(1-x_j^2)$ does not depend on $j$, by the Gauss quadrature and the differential equation of $P_N$. The last formula follows from the formula of Christoffel and Darboux.
+\end{proof}
+
+\begin{lemma}[The derivative of the transform]\label{lem:dV}
+\lean{Jacobi.hasDerivAt_V}
+\leanok
+\uses{def:transform, def:generators}
+If the path is differentiable at $s$ and $\alpha(s),\beta(s)>-1$, then
+\[\frac{\dd}{\dd s}V\big(\alpha(s),\beta(s)\big)=\Gdeg(s)\,V+V\,\Gnode(s).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:node-derivative, lem:orthogonal, lem:antisymmetric}
+The derivative of $p_k$ along the path is a polynomial of degree at most $k$, whose coefficients in the basis $p_l$ give $\Gdeg$. The derivative of the nodes and of the weights gives $\Gnode$, with Lemma~\ref{lem:node-derivative}.
+\end{proof}
+
+\begin{lemma}[Linear differential equations]\label{lem:ode}
+\lean{Jacobi.exists_linear_ode}
+\leanok
+Let $A(s)$ be a family of bounded linear maps on a finite-dimensional space, continuous and bounded on $(0,1)$ except for finitely many points. For every initial value $u_0$, there is a continuous function $u$ with $u(0)=u_0$ and $u'(s)=A(s)u(s)$ for all other $s\in(0,1)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+On each piece between two exceptional points, the equation has a solution with the given value at the start of the piece, and we join the pieces.
+\end{proof}
+
+\begin{lemma}[The flows exist]\label{lem:flows}
+\lean{Jacobi.exists_isFlow_Gdeg}
+\leanok
+\uses{def:path-flow, def:generators}
+For every path, there is a flow of $U\mapsto\Gdeg(s)\,U$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:polynomials, lem:ode}
+The generator is continuous in the parameters and in their derivatives, and the derivatives of the path are bounded and continuous away from the corners. So Lemma~\ref{lem:ode} applies.
+\end{proof}
+
+\begin{theorem}[Product formula; Theorem 7 of the manuscript]\label{thm:product}
+\lean{Jacobi.product_formula}
+\leanok
+\uses{def:path-flow, def:generators, def:transform}
+Let $s\mapsto(\alpha(s),\beta(s))$ with $0\le s\le1$ be a continuous and piecewise smooth path in $(-1,\infty)^2$ that starts at $(-\frac12,-\frac12)$. For every $N\ge1$, the two flows
+\[\dot U_{\mathrm{deg}}=\Gdeg(s)\,\Udeg,\qquad\dot U_{\mathrm{node}}=\Unode\,\Gnode(s),\qquad\Udeg(0)=\Unode(0)=1\]
+exist. For all such flows and every $s$, the matrices $\Udeg(s)$ and $\Unode(s)$ are orthogonal, and
+\[V\big(\alpha(s),\beta(s)\big)=\Udeg(s)\,\mathsf C\,\Unode(s).\]
+The generators are real and antisymmetric (Lemma~\ref{lem:antisymmetric}), and all their entries are explicit (Definition~\ref{def:generators}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:dV, thm:signal-b, thm:signal-c, lem:flows}
+At $s=0$, the transform is the cosine transform. By Lemma~\ref{lem:dV}, the matrix $\Udeg^{\mathsf T}\,V\,\Unode^{\mathsf T}$ has the derivative zero away from finitely many points, so it is constant. The flows are orthogonal, because their generators are antisymmetric. The node flow exists, because the nodes of the transform at the point $s$ define it through $\Unode=\mathsf C^{\mathsf T}\Udeg^{\mathsf T}V$.
+\end{proof}

@@ -1,0 +1,22 @@
+% This file makes the web version of the blueprint (leanblueprint web).
+
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+% The links "Lean" lead to the pages in web/docs, which show the Lean source of each declaration
+% (made by blueprint/deps/make_docs.py). With doc-gen4, \dochome would be the address of its pages.
+\dochome{docs/find.html?}
+
+\title{Blueprint of the Lean proof of\\ ``Quantum Jacobi transforms from a constant number of Fourier transforms''}
+\author{[AUTHORS]}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

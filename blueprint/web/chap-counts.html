@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gate counts and the lower bound</title>
+<link rel="next" href="chap-factor.html" title="The constant factor" />
+<link rel="prev" href="chap-circuit.html" title="The circuit" />
+<link rel="up" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:counts">6 Gate counts and the lower bound</h1>
+
+<p>This chapter proves Corollary 2 and Proposition 3 of the manuscript (Appendix E). For part (b) of the corollary, it uses the Fourier transform without measurements of Mele, Eisert and Bittel&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26b" >4</a>
+	]
+</span>, whose Lean proof is not in this repository yet. </p>
+<h1 id="a0000000021">6.1 The truncated Fourier transform</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:trunc">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.1</span>
+    <span class="definition_thmtitle">The truncated Fourier transform</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#def:trunc">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:circuit">Definition 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.hadamard" class="lean_decl">Jacobi.hadamard</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.cphase" class="lean_decl">Jacobi.cphase</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.qft" class="lean_decl">Jacobi.qft</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.revGates" class="lean_decl">Jacobi.revGates</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.truncFourier" class="lean_decl">Jacobi.truncFourier</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The truncated Fourier transform on \(m\) qubits with the parameter \(r\) consists of Hadamard gates, of the controlled phases with angles of at least \(2\pi /2^r\) (each as five gates), and of the reversal of the qubits with \(3\lfloor m/2\rfloor \) CNOT gates. It has at most \(m(4+5r)\) gates. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:trunc">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.2</span>
+    <span class="lemma_thmtitle">The error of the truncation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:trunc">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-counts.html#def:trunc">Definition 6.1</a></li>
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+          <li><a href="chap-circuit.html#def:exact">Definition 5.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.qft_exact" class="lean_decl">Jacobi.qft_exact</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.qft_error" class="lean_decl">Jacobi.qft_error</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.isFourier_truncFourier" class="lean_decl">Jacobi.isFourier_truncFourier</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Without truncation, the circuit gives the Fourier transform. With the parameter \(r\), the truncated Fourier transform on \(m\) qubits is an approximate Fourier transform with error \(m^2\cdot 2\pi /2^r\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Each omitted controlled phase changes the matrix by at most its angle, and there are at most \(m^2\) of them, each with an angle below \(2\pi /2^r\). This bound is cruder than the bound \(2\pi m\, 2^{-r}\) of the manuscript, but it gives the same count. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:gates">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.3</span>
+    <span class="lemma_thmtitle">A circuit of gates</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:gates">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000101"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-setting.html#thm:main">Theorem 2.12</a></li>
+          
+          <li><a href="chap-counts.html#lem:trunc">Lemma 6.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Op.gates" class="lean_decl">Jacobi.Op.gates</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_gates" class="lean_decl">Jacobi.exists_gates</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There are constants \(M\) and \(C{\gt}0\) such that for all \(n\ge 2\), all \(0{\lt}\varepsilon \le \frac14\) and all \(r\) with \((n+1)^2\cdot 2\pi /2^r\le \varepsilon /C\), the Jacobi transform \(V\) of size \(2^n\) is implemented with error \(\varepsilon \) by a circuit of at most \(C\big(n+\log ^3\frac1\varepsilon \big)+M(n+1)(4+5r)\) gates. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000101">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We insert the truncated Fourier transform of Lemma&#160;<a href="chap-counts.html#lem:trunc">6.2</a> into the circuit of Theorem&#160;<a href="chap-setting.html#thm:main">2.12</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof of Corollary 2 (a)
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>   We take \(r\) of the order of \(\log \frac n\varepsilon \) in Lemma&#160;<a href="chap-counts.html#lem:gates">6.3</a>. At a fixed error, the count is \(O(n\log n)\). </p>
+
+  </div>
+</div>
+<h1 id="a0000000022">6.2 The Fourier transform of linear size</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:linear">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.4</span>
+    <span class="definition_thmtitle">The Fourier transform of linear size</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#def:linear">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.LinearFourier" class="lean_decl">Jacobi.LinearFourier</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   We say that the Fourier transform has linear size if there is a constant \(K\) such that for every number \(m\ge 1\) of qubits and every error \(0{\lt}\varepsilon \le 1\), there is a circuit with measurements with at most \(K\big(m+\log ^3\frac m\varepsilon \big)\) operations, on the \(m\) qubits and on further ancillas, whose channel differs from \(\rho \mapsto \mathcal F\rho \mathcal F^\dagger \) by at most \(\varepsilon \) in diamond norm. This is the property that the manuscript takes from Ref.&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26" >3</a>
+	]
+</span>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:measured">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.5</span>
+    <span class="lemma_thmtitle">Circuits with measurements in place of Fourier transforms</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:measured">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000102"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-circuit.html#def:exact">Definition 5.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.fourier_cube" class="lean_decl">Jacobi.fourier_cube</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.diamondLe_conj" class="lean_decl">Jacobi.diamondLe_conj</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.diamondLe_of_block" class="lean_decl">Jacobi.diamondLe_of_block</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.diamondLe_measured" class="lean_decl">Jacobi.diamondLe_measured</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   We have \(\mathcal F^3=\mathcal F^\dagger \). Two isometries \(X\) and \(Y\) with \(\| X-Y\| \le \delta \) give maps \(\rho \mapsto X\rho X^\dagger \) and \(\rho \mapsto Y\rho Y^\dagger \) with at most the distance \(2\delta \) in diamond norm. A unitary matrix whose block is within \(\delta \) of a unitary matrix \(G\) gives, with its ancillas in \(|0\rangle \) at the beginning and discarded at the end, a channel within \(2\sqrt{2\delta }\) of \(\rho \mapsto G\rho G^\dagger \) in diamond norm. If a circuit with measurements implements the Fourier transform with error \(\varepsilon \) in diamond norm, then a circuit in which we replace each of \(f\) Fourier transforms by this circuit, with its own ancillas, has at most the distance \(f\varepsilon \) in diamond norm from the circuit with exact Fourier transforms. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000102">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We exchange one Fourier transform at a time, as in Lemma&#160;<a href="chap-circuit.html#lem:approx-fourier">5.19</a>, but with channels. Maps that preserve the trace do not increase the trace norm, and the reset of the ancillas of one Fourier transform commutes with the other parts. The general facts on channels are in the file <span class="ttfamily">Jacobi/Channels.lean</span>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:linear-count">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.6</span>
+    <span class="lemma_thmtitle">Corollary 2 (b) from the Fourier transform of linear size</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:linear-count">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000103"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-counts.html#def:linear">Definition 6.4</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-circuit.html#lem:exists-exact">Lemma 5.18</a></li>
+          
+          <li><a href="chap-circuit.html#lem:exacton">Lemma 5.20</a></li>
+          
+          <li><a href="chap-counts.html#lem:measured">Lemma 6.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.LinearFourier.operation_count" class="lean_decl">Jacobi.LinearFourier.operation_count</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.LinearFourier.operation_count_fixed" class="lean_decl">Jacobi.LinearFourier.operation_count_fixed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If the Fourier transform has linear size (Definition&#160;<a href="chap-counts.html#def:linear">6.4</a>), then the statement of Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a> holds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000103">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> In the circuit of Theorem&#160;<a href="chap-setting.html#thm:main">2.12</a>, we write each inverse Fourier transform as three Fourier transforms, and we replace each of the at most \(3M\) Fourier transforms by the circuit of Definition&#160;<a href="chap-counts.html#def:linear">6.4</a> with the error \(\varepsilon /(6(M+1))\). Lemma&#160;<a href="chap-counts.html#lem:measured">6.5</a> bounds the error. The manuscript writes each inverse as a Fourier transform followed by the map \(|\kappa \rangle \mapsto |-\kappa \bmod 2N\rangle \), which changes only the constant. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:meb">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.7</span>
+    <span class="theorem_thmtitle">The Fourier transform without measurements of Mele, Eisert and Bittel</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#thm:meb">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000104"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> There is a constant \(C\) such that for all \(n\ge 1\), all \(k\) and all \(\varepsilon \ge 2^{-k}\), there is a list of at most \(C(n+k)\) gates \(H\), \(T\) and CNOT on \(n\) wires for the data and on some ancillas, whose matrix, with the ancillas in \(|0\rangle \), differs from the Fourier transform on \(n\) qubits by at most \(\varepsilon /2\) in operator norm. The theorem also bounds the number of ancillas, and it states the same for a controlled Fourier transform. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000104">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See Ref.&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26b" >4</a>
+	]
+</span>. Mele, Eisert and Bittel also proved this theorem in Lean, as the theorem <span class="ttfamily">UnitaryQFT.Preprocessing.Generate.uniform</span> in their repository. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="a0000000105">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#a0000000105">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>This theorem and its proof are the work of Antonio Anna Mele, Jens Eisert and Lennart Bittel&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26b" >4</a>
+	]
+</span>. Their Lean proof is in the folder <span class="ttfamily">measurement-free/lean/UnitaryQFT</span> of the repository <a href="https://github.com/AntMele/linear-qft">https://github.com/AntMele/linear-qft</a>, and its files import the folder <span class="ttfamily">adaptive/LinearQFT</span>. It is written for Lean 4.24.0. We ported the 657 files that this theorem needs to Lean 4.37.1, and with them, we also proved Lemmas&#160;<a href="chap-counts.html#lem:joint">6.8</a> and&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a> in Lean. With these files, the proof of Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a> depends only on the three standard axioms. </p>
+<p>Their repository has no license for these files (only nine files from CSLib Frontier are under the Apache License 2.0). So the ported files are not in this repository yet: their publication needs the permission of Mele, Eisert and Bittel. For this reason, this theorem, the next two lemmas and Corollary&#160;<a href="chap-setting.html#cor:gates-b">2.14</a> have no Lean declarations here. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:joint">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.8</span>
+    <span class="lemma_thmtitle">From the gates of Mele, Eisert and Bittel to our circuits</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:joint">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000106"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-circuit.html#def:exact">Definition 5.1</a></li>
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-counts.html#lem:measured">Lemma 6.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  The gates \(H\), \(T\) and CNOT of Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a> are gates in the sense of Definition&#160;<a href="chap-setting.html#def:circuit">2.9</a>, and a list of them has the same matrix as our circuit, up to the order of the basis. Their Fourier transform is our Fourier transform, and their data start on the first \(m\) wires with the other wires in \(|0\rangle \), as in our circuits. If the error in operator norm with the ancillas in \(|0\rangle \) is at most \(\varepsilon /2\), then the circuit, read as a circuit with measurements without any measurement, implements the Fourier transform with error \(\varepsilon \) in diamond norm. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000106">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The translation is a direct calculation with the matrices of the three gates and with the binary digits of the labels. For the last claim, the circuit with its ancillas in \(|0\rangle \) and the Fourier transform with the same ancillas are two isometries at the distance \(\varepsilon /2\), so Lemma&#160;<a href="chap-counts.html#lem:measured">6.5</a> gives the distance \(\varepsilon \) in diamond norm, and the partial trace over the ancillas does not increase it. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:meb-linear">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.9</span>
+    <span class="lemma_thmtitle">The Fourier transform has linear size</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:meb-linear">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000107"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-counts.html#def:linear">Definition 6.4</a></li>
+          
+          <li><a href="chap-counts.html#thm:meb">Theorem 6.7</a></li>
+          
+          <li><a href="chap-counts.html#lem:joint">Lemma 6.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  The Fourier transform has linear size in the sense of Definition&#160;<a href="chap-counts.html#def:linear">6.4</a>, with the constant \(K=3C\), where \(C\) is the constant of Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000107">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Given \(\varepsilon \), we take \(k\le \log \frac1\varepsilon +1\) with \(2^{-k}\le \varepsilon \). Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a> and Lemma&#160;<a href="chap-counts.html#lem:joint">6.8</a> give a circuit with at most \(C(m+k)\le 3C\big(m+\log ^3\frac m\varepsilon \big)\) gates and the error \(\varepsilon \) in diamond norm. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof of Corollary 2 (b)
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>   This is Lemma&#160;<a href="chap-counts.html#lem:linear-count">6.6</a> with Lemma&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a>. </p>
+
+  </div>
+</div>
+<h1 id="a0000000023">6.3 The lower bound</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:first-row">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.10</span>
+    <span class="lemma_thmtitle">The first row of \(V\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:first-row">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000108"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-remainder.html#def:main-part">Definition 4.1</a></li>
+          
+          <li><a href="chap-remainder.html#lem:positions">Lemma 4.7</a></li>
+          
+          <li><a href="chap-signal.html#thm:signal-c">Theorem 3.15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_first_row_ge" class="lean_decl">Jacobi.exists_first_row_ge</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_first_row" class="lean_decl">Jacobi.exists_first_row</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). There is a constant \(c{\gt}0\) such that for all \(n\) and every bit \(b\) of the labels, the labels whose bit \(b\) is one have a total weight of at least \(c\) in the first row of \(V\): </p>
+<div class="displaymath" id="a0000000109">
+  \[ \sum _{j:\  \text{bit } b\text{ of } j\text{ is }1}V_{0j}^2\ge c . \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000108">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> For large \(N\), \(V_{0j}^2\ge c/N\) for all labels with \(\ell _j\ge N/4\), by Theorem&#160;<a href="chap-signal.html#thm:signal-c">3.15</a> and Lemma&#160;<a href="chap-remainder.html#lem:positions">4.7</a>. A quarter of all labels have the bit \(b\) equal to one and lie in this range. For small \(N\), all entries of the first row are positive. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:wrong">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.11</span>
+    <span class="lemma_thmtitle">A wrong value of a qubit</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:wrong">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000110"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:circuit">Definition 2.9</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-counts.html#lem:first-row">Lemma 6.10</a></li>
+          
+          <li><a href="chap-setting.html#lem:orthogonal">Lemma 2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.wrong" class="lean_decl">Jacobi.wrong</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.exists_wrong" class="lean_decl">Jacobi.exists_wrong</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). Consider the input state with the amplitudes \(V_{kj}\) for a fixed degree \(k\), whose exact output is \(|k\rangle \). There is a constant \(c{\gt}0\) such that for every qubit \(q\) and every bit \(b\) of the output, there is a degree \(k\) for which the qubit \(q\) has the wrong value for the bit \(b\) in the input state with a probability of at least \(c\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000110">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We take \(k=0\) or a degree whose bit \(b\) differs, and we use Lemma&#160;<a href="chap-counts.html#lem:first-row">6.10</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:untouched">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.12</span>
+    <span class="lemma_thmtitle">A qubit without a gate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:untouched">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000111"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-counts.html#lem:wrong">Lemma 6.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Fixes" class="lean_decl">Jacobi.Fixes</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.prob" class="lean_decl">Jacobi.prob</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.prob_channel" class="lean_decl">Jacobi.prob_channel</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.DiamondLe.norm_prob_sub_le" class="lean_decl">Jacobi.DiamondLe.norm_prob_sub_le</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.wrong_le_of_norm" class="lean_decl">Jacobi.wrong_le_of_norm</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.wrong_le_of_diamond" class="lean_decl">Jacobi.wrong_le_of_diamond</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If no gate acts on the qubit \(o_b\) of the output, then the probability of a wrong value in Lemma&#160;<a href="chap-counts.html#lem:wrong">6.11</a> is at most \(2\varepsilon \) for a circuit with the error \(\varepsilon \) in operator norm, and at most \(\varepsilon \) for a circuit with measurements and the error \(\varepsilon \) in diamond norm. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000111">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The measurement of an untouched qubit gives the same probabilities at the beginning and at the end. At the end, the output is close to \(|k\rangle \), in which the bit \(b\) has its right value. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:three">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.13</span>
+    <span class="lemma_thmtitle">Gates on all output qubits</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-counts.html#lem:three">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000112"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.div_three_le_gateCount" class="lean_decl">Jacobi.div_three_le_gateCount</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If gates act on all \(n\) qubits of the output, then there are at least \(n/3\) gates, because a gate acts on at most three qubits. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000112">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The set of touched qubits is the union of the sets of at most three qubits of the gates. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof of Proposition 3
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>   Let \(\varepsilon _0\) be smaller than \(c/2\), where \(c\) is the constant of Lemma&#160;<a href="chap-counts.html#lem:wrong">6.11</a>. If a qubit of the output had no gate, then Lemma&#160;<a href="chap-counts.html#lem:untouched">6.12</a> would bound the probability of a wrong value by \(2\varepsilon {\lt}c\), which contradicts Lemma&#160;<a href="chap-counts.html#lem:wrong">6.11</a>. So gates act on all qubits of the output, and Lemma&#160;<a href="chap-counts.html#lem:three">6.13</a> gives at least \(n/3\) gates. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-circuit.html" title="The circuit"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-factor.html" title="The constant factor"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

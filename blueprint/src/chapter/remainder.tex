@@ -1,0 +1,158 @@
+\chapter{One Fourier transform and a remainder}\label{chap:remainder}
+
+This chapter follows Section 3.2 and Appendices B and C of the manuscript. It splits the Jacobi transform into a main part, which consists of waves with a phase that is a product, and a remainder. It proves the bound on the remainder (Theorem 5).
+
+\section{The main part}
+
+\begin{definition}[The main part and the remainder]\label{def:main-part}
+\lean{Jacobi.a, Jacobi.b, Jacobi.L, Jacobi.R, Jacobi.ℓ}
+\leanok
+\uses{def:numbers, def:transform}
+Let $a_k=(N-k)/\nu$ and $b_j=\pi\rho\,(j+\frac12)/N-\chi$. The main part is the matrix
+\[L_{kj}=\sqrt{\frac2N}\;\cos\Big(\frac{\pi k(j+\frac12)}N+a_kb_j\Big)\quad(k\ge1),\qquad L_{0j}=\frac1{\sqrt N}\cos(a_0b_j),\]
+and the remainder is $R=V-L$. The distance of the label $j$ from the nearer end is $\ell_j=\min(j+1,N-j)$.
+\end{definition}
+
+\begin{lemma}[The phase is a product]\label{lem:phase-node}
+\lean{Jacobi.phase_node}
+\leanok
+\uses{def:main-part, def:argF}
+Let $\alpha,\beta>-1$. For every degree $k$ and every node $j$,
+\[\nu_k\,\theta_j-\chi=\frac{\pi k(j+\frac12)}N+a_k\,b_j-\frac{\nu_k}\nu\,\arg F_N(\theta_j).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:gauss, lem:argF, thm:signal-a, lem:monotone}
+We solve the equation of Theorem~\ref{thm:signal-b} for $\theta_j$ and insert the result.
+\end{proof}
+
+\section{Bounds on the signal and on the nodes}
+
+\begin{lemma}[The fixed function; part of Lemma 8 of the manuscript]\label{lem:fixed-function}
+\lean{Jacobi.bd, Jacobi.norm_A_even_le}
+\leanok
+\uses{def:A}
+Let $0<\theta<\pi$, let $Q$ be a natural number with $|\alpha|,|\beta|\le Q$, and let $\mathrm{bd}(\theta,v)=2\big(1+v^2/\sin\theta\big)$. Then for all real $v$,
+\[\big|A(v,\theta)+A(-v,\theta)-2\big|\le2\,(4Q+2)^2\;\frac{v^2}{\sin\theta}\;\mathrm{bd}(\theta,v)^{2Q}.\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{def:path}
+The function $v\mapsto A(v,\theta)$ is smooth, and $A(0,\theta)=1$. The even part has no linear term, so the bound follows from a bound on the second derivative, which we obtain from the derivatives of the factors $B_{\pm1}$ and $r$.
+\end{proof}
+
+\begin{lemma}[The signal is close to one; Lemma 9 of the manuscript]\label{lem:signal-close}
+\lean{Jacobi.g, Jacobi.exists_F_bound, Jacobi.exists_g_bound, Jacobi.exists_F_sub_one}
+\leanok
+\uses{def:F}
+Let $\alpha,\beta>-1$ and $\delta>0$. There are constants $C>0$ and $K$ such that
+\[\big|F_k(\theta)-1\big|\le\frac C{k\sin\theta}\]
+for all $k\ge K$ and all $0<\theta<\pi$ with $k\sin\theta\ge\delta$. The Lean proof first compares $F_k$ with the number $g_k$ that we obtain when we replace $A$ by one, and then shows $|g_k-1|\le C/k$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:fixed-function, lem:wronskian}
+We write the integral of Definition~\ref{def:F} with the even part of $A$, and we apply Lemma~\ref{lem:fixed-function}. The bell $(1+v^2)^{-\nu_k-1/2}$ has a width of order $1/\sqrt k$, so the error is of the order of $1/(k\sin\theta)$. The constant $g_k$ is a ratio of Gamma functions, and it tends to one.
+\end{proof}
+
+\begin{lemma}[The branch away from the ends]\label{lem:argF-small}
+\lean{Jacobi.exists_argF_bound}
+\leanok
+\uses{def:argF}
+Let $\alpha,\beta>-1$. There is a constant $C\ge1$ such that for all $N$ and all $0<\theta<\pi$ with $N\sin\theta\ge C$,
+\[\big|\arg F_N(\theta)\big|<\frac\pi2,\qquad\big|\arg F_N(\theta)\big|\le\frac C{N\sin\theta},\qquad\big|F_N(\theta)-1\big|\le\frac C{N\sin\theta}.\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:signal-close, lem:argF}
+This follows from Lemma~\ref{lem:signal-close}, because the branch is continuous and the real part of $F_N$ stays positive in the region $N\sin\theta\ge C$, which is connected.
+\end{proof}
+
+\begin{lemma}[The first and the last node]\label{lem:node-ge}
+\lean{Jacobi.μ, Jacobi.exists_node_ge}
+\leanok
+\uses{def:nodes}
+Let $\alpha,\beta>-1$. There is a constant $c>0$ such that $N\theta_j\ge c$ and $N(\pi-\theta_j)\ge c$ for all $N$ and all nodes $j$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:gauss}
+Near $x=1$, the polynomial $P_N$ changes by at most a factor $e^{\mu_Nu}-1$ of its value at $1$, where $\mu_N=N(N+\alpha+\beta+1)/(2(\alpha+1))$. So a zero $\cos\theta$ satisfies $\mu_N\theta^2\ge1$. The other end follows from the symmetry $w_{\alpha\beta}(-x)=w_{\beta\alpha}(x)$.
+\end{proof}
+
+\begin{lemma}[Positions; Lemma 10 of the manuscript]\label{lem:positions}
+\lean{Jacobi.exists_argF_node_bound, Jacobi.exists_sin_node}
+\leanok
+\uses{def:argF, def:main-part}
+Let $\alpha,\beta>-1$. There are constants $c,C>0$ such that for all $N$ and all nodes $j$,
+\[\big|\arg F_N(\theta_j)\big|\le C\qquad\text{and}\qquad c\,\ell_j\le N\sin\theta_j\le C\,\ell_j .\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:argF-small, thm:signal-a, lem:monotone, lem:node-ge}
+By Theorem~\ref{thm:signal-b}, $\arg F_N(\theta_j)=\pi(j+\frac12)+\chi-\nu\theta_j$. If $N\sin\theta_j$ is large, then Lemma~\ref{lem:argF-small} bounds the branch. Otherwise, the node lies near an end, and the formula bounds the branch, because both terms $\pi(j+\frac12)$ and $\nu\theta_j$ are then bounded, or the same holds for $N-j$ and $\nu(\pi-\theta_j)$. The bounds on $N\sin\theta_j$ follow from the same formula.
+\end{proof}
+
+\begin{lemma}[Small products of degree and angle]\label{lem:small-S}
+\lean{Jacobi.exists_S_bound}
+\leanok
+\uses{def:S}
+Let $\alpha,\beta>-1$ and $T>0$. There is a constant $C>0$ such that for all $k$ and all $0<\theta<\pi$ with $(k+1)\sin\theta\le T$,
+\[\big|S_k(\theta)\big|\le C\Big(\big((k+1)\sin\theta\big)^{\alpha+\frac12}+\big((k+1)\sin\theta\big)^{\beta+\frac12}\Big).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:signal-close, thm:signal-a, lem:node-ge}
+Near the end $\theta=0$, the polynomial is close to its value at $x=1$, which is at most $C(k+1)^{\alpha+1/2}$ for the orthonormal polynomial, and the factor in front of $p_k$ is of the order of $\theta^{\alpha+1/2}$. The other end is the same with $\beta$.
+\end{proof}
+
+\section{The bound on the remainder}
+
+\begin{lemma}[The remainder for large products]\label{lem:large}
+\lean{Jacobi.exists_large_bound}
+\leanok
+\uses{def:main-part}
+Let $\alpha,\beta>-1$. There are constants $T\ge1$ and $C>0$ such that for all $N$ and all $k,j$ with $t=(k+1)\ell_j/N\ge T$,
+\[\big|V_{kj}-L_{kj}\big|\le\frac C{\sqrt N\,t}.\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:positions, lem:phase-node, thm:signal-c}
+By Theorem~\ref{thm:signal-c} and Theorem~\ref{thm:signal-a}, $V_{kj}$ is the real part of $\sqrt{2/\nu}\,|F_N(\theta_j)|\,e^{\ii(\nu_k\theta_j-\chi)}F_k(\theta_j)$. Lemma~\ref{lem:phase-node} gives the phase, and Lemmas~\ref{lem:signal-close}, \ref{lem:argF-small} and~\ref{lem:positions} bound the differences from $L_{kj}$ by $C/(\sqrt N\,t)$.
+\end{proof}
+
+\begin{lemma}[The entries for small products]\label{lem:small}
+\lean{Jacobi.exists_small_bound}
+\leanok
+\uses{def:main-part}
+Let $\alpha,\beta>-1$ and $T>0$. There are constants $C>0$ and $K$ such that for all $N\ge K$ and all $k,j$ with $t=(k+1)\ell_j/N\le T$,
+\[|V_{kj}|\le\frac C{\sqrt N}\big(t^{\alpha+\frac12}+t^{\beta+\frac12}\big).\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:positions, lem:small-S, thm:signal-c}
+By Theorem~\ref{thm:signal-c}, Lemma~\ref{lem:small-S}, and the bounds of Lemma~\ref{lem:positions} on $\sin\theta_j$ and on $F_N(\theta_j)$.
+\end{proof}
+
+\begin{theorem}[The remainder; Theorem 5 of the manuscript]\label{thm:remainder}
+\lean{Jacobi.remainder_bound}
+\leanok
+\uses{def:main-part}
+Let $\alpha,\beta>-1$, let $d_k=k+1$, and let $\gamma=\min(\frac12,1+\alpha,1+\beta)$. There is a constant $C$ that depends only on $\alpha$ and $\beta$ such that for all $N\ge4$, all degrees $k$ and all labels $j$,
+\[|R_{kj}|\le\frac C{\sqrt{d_k\ell_j}}\,\min\Big(t,\frac1t\Big)^{\gamma}\qquad\text{with}\qquad t=\frac{d_k\ell_j}N .\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:large, lem:small, lem:orthogonal}
+For $t\ge T$, we use Lemma~\ref{lem:large}. For $t\le T$, the entries of $V$ are bounded by Lemma~\ref{lem:small}, and the entries of $L$ are at most $\sqrt{2/N}$. In both cases, the bound has the form of the theorem, because $\sqrt N=\sqrt{d_k\ell_j/t}$ and $\gamma\le\min(\frac12,\alpha+1,\beta+1)$. For the finitely many $N<K$, the entries are bounded by a constant.
+\end{proof}

@@ -1,0 +1,10 @@
+# Build output of Lake
+/.lake/
+
+# Files that latexmk and plasTeX write when they build the blueprint
+/blueprint/print/*
+!/blueprint/print/print.pdf
+/blueprint/src/*.paux
+
+# Python caches of the scripts in blueprint/deps
+__pycache__/

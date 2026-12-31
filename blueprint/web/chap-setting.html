@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The transform and its cost</title>
+<link rel="next" href="chap-signal.html" title="A Jacobi polynomial is a wave" />
+<link rel="prev" href="sect0001.html" title="About this blueprint" />
+<link rel="up" href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint of the Lean proof of<br />“Quantum Jacobi transforms from a constant number of Fourier transforms”</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">About this blueprint</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000003"><span class="toc_ref"></span> <span class="toc_entry">The dependency graph.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">What is checked.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">The Fourier transform of linear size.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">What is not formalized.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000007"><span class="toc_ref"></span> <span class="toc_entry">Notation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-setting.html"><span class="toc_ref">2</span> <span class="toc_entry">The transform and its cost</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-setting.html#a0000000008"><span class="toc_ref">2.1</span> <span class="toc_entry">The Jacobi transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000009"><span class="toc_ref">2.2</span> <span class="toc_entry">Circuits and their cost</span></a>
+ </li>
+<li class="">
+  <a href="chap-setting.html#a0000000010"><span class="toc_ref">2.3</span> <span class="toc_entry">The main results on the cost</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-signal.html"><span class="toc_ref">3</span> <span class="toc_entry">A Jacobi polynomial is a wave</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-signal.html#a0000000011"><span class="toc_ref">3.1</span> <span class="toc_entry">The signal</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000012"><span class="toc_ref">3.2</span> <span class="toc_entry">The phase and the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-signal.html#a0000000013"><span class="toc_ref">3.3</span> <span class="toc_entry">The entries of the transform</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-remainder.html"><span class="toc_ref">4</span> <span class="toc_entry">One Fourier transform and a remainder</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-remainder.html#a0000000014"><span class="toc_ref">4.1</span> <span class="toc_entry">The main part</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000015"><span class="toc_ref">4.2</span> <span class="toc_entry">Bounds on the signal and on the nodes</span></a>
+ </li>
+<li class="">
+  <a href="chap-remainder.html#a0000000016"><span class="toc_ref">4.3</span> <span class="toc_entry">The bound on the remainder</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-circuit.html"><span class="toc_ref">5</span> <span class="toc_entry">The circuit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-circuit.html#a0000000017"><span class="toc_ref">5.1</span> <span class="toc_entry">Exact circuits</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#sec:digital"><span class="toc_ref">5.2</span> <span class="toc_entry">Computations with fixed-point arithmetic</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000018"><span class="toc_ref">5.3</span> <span class="toc_entry">One use of the circuit</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000019"><span class="toc_ref">5.4</span> <span class="toc_entry">Exact amplification</span></a>
+ </li>
+<li class="">
+  <a href="chap-circuit.html#a0000000020"><span class="toc_ref">5.5</span> <span class="toc_entry">The proof of Theorem 1</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-counts.html"><span class="toc_ref">6</span> <span class="toc_entry">Gate counts and the lower bound</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-counts.html#a0000000021"><span class="toc_ref">6.1</span> <span class="toc_entry">The truncated Fourier transform</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000022"><span class="toc_ref">6.2</span> <span class="toc_entry">The Fourier transform of linear size</span></a>
+ </li>
+<li class="">
+  <a href="chap-counts.html#a0000000023"><span class="toc_ref">6.3</span> <span class="toc_entry">The lower bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-factor.html"><span class="toc_ref">7</span> <span class="toc_entry">The constant factor</span></a>
+ </li>
+<li class="">
+  <a href="chap-product.html"><span class="toc_ref">8</span> <span class="toc_entry">The product formula</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:setting">2 The transform and its cost</h1>
+
+<p>This chapter contains the definitions of Section 2 of the manuscript and the statements of its main results on the cost of the transform. The proofs of these results come in later chapters. </p>
+<h1 id="a0000000008">2.1 The Jacobi transform</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:polynomials">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1</span>
+    <span class="definition_thmtitle">The weight and the orthonormal polynomials</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:polynomials">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.w" class="lean_decl">Jacobi.w</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsOrthonormal" class="lean_decl">Jacobi.IsOrthonormal</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.p" class="lean_decl">Jacobi.p</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(\alpha ,\beta \) be real. The weight is \(w(x)=(1-x)^\alpha (1+x)^\beta \) on \([-1,1]\). A family \(q_0,q_1,\dots \) of real polynomials is orthonormal for \(w\) if \(q_k\) has the degree \(k\) and a positive leading coefficient, and if </p>
+<div class="displaymath" id="a0000000024">
+  \[ \int _{-1}^1q_k(x)\, q_l(x)\, w(x)\, \mathrm{d}x=\delta _{kl}\qquad \text{for all }k,l. \]
+</div>
+<p> We write \(p_0,p_1,\dots \) for such a family. In Lean, \(p\) is chosen with Hilbert’s choice operator, and Lemma&#160;<a href="chap-setting.html#lem:polynomials">2.4</a> shows that it is the unique orthonormal family if \(\alpha ,\beta {\gt}-1\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:numbers">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.2</span>
+    <span class="definition_thmtitle">The numbers of the phase</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:numbers">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.ρ" class="lean_decl">Jacobi.ρ</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.ν" class="lean_decl">Jacobi.ν</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.χ" class="lean_decl">Jacobi.χ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(\rho =\frac{\alpha +\beta +1}2\), \(\nu _k=k+\rho \), \(\nu =\nu _N\) and \(\chi =(2\alpha +1)\frac\pi 4\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:rodrigues">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.3</span>
+    <span class="definition_thmtitle">Rodrigues’ formula</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:rodrigues">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:numbers">Definition 2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.D" class="lean_decl">Jacobi.D</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.P" class="lean_decl">Jacobi.P</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.h" class="lean_decl">Jacobi.h</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(D_{\alpha \beta }f=(1-x^2)f'+\big(\beta -\alpha -(\alpha +\beta +2)x\big)f\), so that \(w\cdot D_{\alpha \beta }f=\big((1-x^2)\, w\, f\big)'\). The classical Jacobi polynomials are \(P_0=1\) and </p>
+<div class="displaymath" id="a0000000025">
+  \[ P_{k+1}^{(\alpha ,\beta )}=-\frac1{2(k+1)}\, D_{\alpha \beta }P_k^{(\alpha +1,\beta +1)} . \]
+</div>
+<p> Their squared norms are </p>
+<div class="displaymath" id="a0000000026">
+  \[ h_k=\frac{2^{2\rho }\, \Gamma (k+\alpha +1)\, \Gamma (k+\beta +1)}{k!\, (2k+2\rho )\, \Gamma (k+2\rho )}\quad (k\ge 1),\qquad h_0=\frac{2^{2\rho }\, \Gamma (\alpha +1)\, \Gamma (\beta +1)}{\Gamma (2\rho +1)}, \]
+</div>
+<p> where \(\rho =\frac{\alpha +\beta +1}2\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:polynomials">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.4</span>
+    <span class="lemma_thmtitle">The orthonormal polynomials</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#lem:polynomials">#</a>
+    
+    <a class="icon proof" href="chap-setting.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:polynomials">Definition 2.1</a></li>
+          
+          <li><a href="chap-setting.html#def:rodrigues">Definition 2.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.isOrthonormal_P" class="lean_decl">Jacobi.isOrthonormal_P</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsOrthonormal.eq_P" class="lean_decl">Jacobi.IsOrthonormal.eq_P</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.isOrthonormal_p" class="lean_decl">Jacobi.isOrthonormal_p</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.p_eq" class="lean_decl">Jacobi.p_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\). The polynomials \(P_k/\sqrt{h_k}\) are orthonormal for \(w\), and every orthonormal family is equal to this one. In particular, \(p_k=P_k/\sqrt{h_k}\) for all \(k\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000027">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Integration by parts with \(D_{\alpha \beta }\) shows that \(P_k\) is orthogonal to all polynomials of lower degree, and it gives \(\int P_k^2\, w=h_k\). The leading coefficient of \(P_k\) is positive. An orthonormal family is determined by its degrees, its signs and the orthogonality, so it is unique. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:nodes">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.5</span>
+    <span class="definition_thmtitle">Gauss nodes and Gauss weights</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:nodes">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:polynomials">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsNodes" class="lean_decl">Jacobi.IsNodes</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.θ" class="lean_decl">Jacobi.θ</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsWeights" class="lean_decl">Jacobi.IsWeights</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.lam" class="lean_decl">Jacobi.lam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(N\ge 1\). The angles of the Gauss nodes are the increasing numbers \(0{\lt}\theta _0{\lt}\dots {\lt}\theta _{N-1}{\lt}\pi \) for which \(x_j=\cos \theta _j\) is a zero of \(p_N\). The Gauss weights are numbers \(\lambda _j\) such that </p>
+<div class="displaymath" id="a0000000028">
+  \[ \sum _{j=0}^{N-1}\lambda _j\, f(x_j)=\int _{-1}^1f(x)\, w(x)\, \mathrm{d}x \]
+</div>
+<p> holds for every polynomial \(f\) of degree at most \(2N-1\). In Lean, both are chosen with Hilbert’s choice operator. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:gauss">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.6</span>
+    <span class="lemma_thmtitle">The nodes and the weights exist</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#lem:gauss">#</a>
+    
+    <a class="icon proof" href="chap-setting.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:nodes">Definition 2.5</a></li>
+          
+          <li><a href="chap-setting.html#lem:polynomials">Lemma 2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.isNodes_θ" class="lean_decl">Jacobi.isNodes_θ</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsNodes.eq" class="lean_decl">Jacobi.IsNodes.eq</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.isWeights_lam" class="lean_decl">Jacobi.isWeights_lam</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsWeights.eq" class="lean_decl">Jacobi.IsWeights.eq</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.lam_pos" class="lean_decl">Jacobi.lam_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) and \(N\ge 1\). The polynomial \(p_N\) has \(N\) simple zeros in \((-1,1)\), so the angles \(\theta _j\) exist, and they are unique. The Gauss weights exist, they are unique, and they are positive. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The zeros of \(P_N\) in \((-1,1)\) are simple, and there are \(N\) of them, because \(P_N\) is orthogonal to every polynomial of lower degree. The weights are the integrals of the Lagrange polynomials of the nodes. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:transform">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.7</span>
+    <span class="definition_thmtitle">The Jacobi transform</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:transform">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:nodes">Definition 2.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.V" class="lean_decl">Jacobi.V</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The Jacobi transform is the \(N\times N\) matrix </p>
+<div class="displaymath" id="a0000000030">
+  \[ V_{kj}(\alpha ,\beta )=\sqrt{\lambda _j}\; p_k(x_j),\qquad 0\le k,j\le N-1 . \]
+</div>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:orthogonal">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.8</span>
+    <span class="lemma_thmtitle">The Jacobi transform is orthogonal</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#lem:orthogonal">#</a>
+    
+    <a class="icon proof" href="chap-setting.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-setting.html#lem:gauss">Lemma 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.V_mul_transpose" class="lean_decl">Jacobi.V_mul_transpose</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(\alpha ,\beta {\gt}-1\), we have \(VV^{\mathsf T}=1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The products \(p_kp_l\) have degree at most \(2N-2\), so the Gauss quadrature gives </p>
+<div class="displaymath" id="a0000000032">
+  \[  \sum _j\lambda _j\, p_k(x_j)\, p_l(x_j)=\int _{-1}^1p_k(x)\, p_l(x)\, w(x)\, \mathrm{d}x=\delta _{kl}.  \]
+</div>
+
+  </div>
+</div>
+<h1 id="a0000000009">2.2 Circuits and their cost</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:circuit">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.9</span>
+    <span class="definition_thmtitle">Gates and circuits</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:circuit">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Gate" class="lean_decl">Jacobi.Gate</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.run" class="lean_decl">Jacobi.run</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.load" class="lean_decl">Jacobi.load</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.block" class="lean_decl">Jacobi.block</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.onLabels" class="lean_decl">Jacobi.onLabels</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Implements" class="lean_decl">Jacobi.Implements</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(\iota \) be a finite set of qubits. A gate is a single-qubit gate (any unitary \(2\times 2\) matrix on one qubit), a CNOT gate, or a Toffoli gate. A circuit is a list of gates. Its matrix is the product of the matrices of its gates, and the first gate in the list acts first. A register of \(n\) qubits holds the number \(\sum _tx_t2^t\), where \(x_t\) is the value of its qubit \(t\). Let \(i\) and \(o\) be two registers of \(n\) qubits. The block of a matrix \(U\) consists of the entries of \(U\) in which the data are in the register \(i\) at the beginning and in the register \(o\) at the end, and in which all other qubits are in \(|0\rangle \) at both times. The matrix \(U\) implements an \(N\times N\) matrix \(G\), where \(N=2^n\), with error \(\varepsilon \) if its block differs from \(G\) by at most \(\varepsilon \) in operator norm. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:fourier">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.10</span>
+    <span class="definition_thmtitle">Fourier transforms in a circuit</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:fourier">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:circuit">Definition 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.fourier" class="lean_decl">Jacobi.fourier</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.addAncillas" class="lean_decl">Jacobi.addAncillas</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.IsFourier" class="lean_decl">Jacobi.IsFourier</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Op" class="lean_decl">Jacobi.Op</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.runWith" class="lean_decl">Jacobi.runWith</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.runExact" class="lean_decl">Jacobi.runExact</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.fourierCount" class="lean_decl">Jacobi.fourierCount</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.furtherGates" class="lean_decl">Jacobi.furtherGates</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.dataReg" class="lean_decl">Jacobi.dataReg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The Fourier transform on \(m\) qubits is the matrix with the entries \(\mathcal F_{xy}=e^{2\pi \mathrm{i}xy/2^m}/\sqrt{2^m}\). A matrix \(G\) on \(m\) qubits and on further ancillas \(\kappa \) is an approximate Fourier transform with error \(\varepsilon '\) if \(G\) is unitary and if </p>
+<div class="displaymath" id="a0000000033">
+  \[ \big\| G\big(|\varphi \rangle |0\rangle \big)-\big(\mathcal F|\varphi \rangle \big)|0\rangle \big\| \le \varepsilon '\, \big\| |\varphi \rangle \big\|  \]
+</div>
+<p> for every vector \(|\varphi \rangle \) on the \(m\) qubits. A circuit with Fourier transforms is a list of elements. Each element is a gate, a Fourier transform on a register of \(m\) qubits, or the inverse of a Fourier transform. If \(G\) is a matrix on \(m\) qubits and on the ancillas \(\kappa \), then the circuit has the matrix in which \(G\) implements every Fourier transform and \(G^\dagger \) every inverse. With the exact Fourier transform in place of \(G\), the circuit has its exact matrix. We count the Fourier transforms together with their inverses, and separately the further gates. In the circuits of Theorems 1 and 6, the data are in the first register, the further ancillas in the second register, and the ancillas of the Fourier transform in the third register. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:measure">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.11</span>
+    <span class="definition_thmtitle">Circuits with measurements and the diamond norm</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#def:measure">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:circuit">Definition 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.Step" class="lean_decl">Jacobi.Step</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.gateCount" class="lean_decl">Jacobi.gateCount</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.touched" class="lean_decl">Jacobi.touched</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.channel" class="lean_decl">Jacobi.channel</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.traceNorm" class="lean_decl">Jacobi.traceNorm</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.DiamondLe" class="lean_decl">Jacobi.DiamondLe</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.ImplementsDiamond" class="lean_decl">Jacobi.ImplementsDiamond</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A circuit with measurements is a list of operations. Each operation is a measurement of one qubit in the computational basis, or a gate that may depend on the outcomes of all earlier measurements but acts on a fixed set of at most three qubits. The touched qubits are the qubits in these sets, and the gate count is the number of gates. Its channel starts with the data in a register \(i\) and with all other qubits in \(|0\rangle \). At the end, it keeps the register \(o\) and takes the partial trace over all other qubits. Two maps \(\Phi \) and \(\Psi \) have at most the distance \(\varepsilon \) in diamond norm if </p>
+<div class="displaymath" id="a0000000034">
+  \[ \big\| (\Phi \otimes \mathrm{id})(\rho )-(\Psi \otimes \mathrm{id})(\rho )\big\| _1\le \varepsilon  \]
+</div>
+<p> for every state \(\rho \) of the qubits and of a reference system of any finite dimension, where \(\| \cdot \| _1\) is the trace norm. A circuit with measurements implements \(G\) with error \(\varepsilon \) in diamond norm if its channel has at most the distance \(\varepsilon \) from the map \(\rho \mapsto G\rho G^\dagger \). </p>
+
+  </div>
+</div>
+<h1 id="a0000000010">2.3 The main results on the cost</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:main">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">2.12</span>
+    <span class="theorem_thmtitle">Jacobi transforms from a constant number of Fourier transforms; Theorem 1 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#thm:main">#</a>
+    
+    <a class="icon proof" href="chap-circuit.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:fourier">Definition 2.10</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-circuit.html#lem:exists-exact">Lemma 5.18</a></li>
+          
+          <li><a href="chap-circuit.html#lem:exacton">Lemma 5.20</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.jacobi_transform" class="lean_decl">Jacobi.jacobi_transform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) be real. There are constants \(M\) and \(C\) that depend only on \(\alpha \) and \(\beta \) such that the following holds for every \(N=2^n\ge 4\) and \(0{\lt}\varepsilon \le \frac14\). The Jacobi transform \(V(\alpha ,\beta )\) on the \(N\) Gauss nodes has a circuit with error \(\varepsilon \) that consists of </p>
+<ol class="enumerate">
+  <li><p>\(M\) Fourier transforms on \(n+1\) qubits or their inverses, and </p>
+</li>
+  <li><p>at most \(C\big(n+\log ^3\frac1\varepsilon \big)\) further gates. </p>
+</li>
+</ol>
+<p> It is enough to implement each Fourier transform with an error of \(\varepsilon /C\). Besides the ancillas of the Fourier transforms, \(C\big(n+\log ^2\frac1\varepsilon \big)\) ancillas are enough. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="a0000000036">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#a0000000036">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>The manuscript adds that the classical computation in advance takes \(\mathrm{poly}(n,\log \frac1\varepsilon )\) bit operations. This sentence is not formalized. In the Lean statement, the same approximate Fourier transform \(G\) is used at every place, and its exact inverse \(G^\dagger \) for every inverse. The proof is in Chapter&#160;<a href="chap-circuit.html">5</a>. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:gates-a">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.13</span>
+    <span class="corollary_thmtitle">Gate counts with the truncated Fourier transform; Corollary 2 (a) of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#cor:gates-a">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:circuit">Definition 2.9</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-counts.html#lem:gates">Lemma 6.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.gate_count" class="lean_decl">Jacobi.gate_count</a></li>
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.gate_count_fixed" class="lean_decl">Jacobi.gate_count_fixed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   Under the assumptions of Theorem&#160;<a href="chap-setting.html#thm:main">2.12</a>, the circuit with the truncated Fourier transform&#160;<span class="cite">
+	[
+	<a href="chap-product.html#Cop94" >1</a>
+	, 
+	<a href="chap-product.html#CW00" >2</a>
+	]
+</span> has \(O\big(n\log \frac n\varepsilon +\log ^3\frac1\varepsilon \big)\) gates. At a fixed error, this is \(O(n\log n)\). </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:gates-b">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.14</span>
+    <span class="corollary_thmtitle">Gate counts with the Fourier transform of linear size; Corollary 2 (b) of the manuscript</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#cor:gates-b">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-counts.html#lem:linear-count">Lemma 6.6</a></li>
+          
+          <li><a href="chap-counts.html#lem:meb-linear">Lemma 6.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>  Under the assumptions of Theorem&#160;<a href="chap-setting.html#thm:main">2.12</a>, the circuit with the Fourier transform of linear size&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26" >3</a>
+	]
+</span> has \(O\big(n+\log ^3\frac1\varepsilon \big)\) operations. At a fixed error, this is \(O(n)\). In this case, the circuit contains measurements, later gates depend on their outcomes, and \(\varepsilon \) is the error in diamond norm. </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-remark" id="a0000000039">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#a0000000039">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>In this repository, the Lean proof of Corollary 2 (b) is not complete. In Lean, we prove the corollary from the property of Definition&#160;<a href="chap-counts.html#def:linear">6.4</a> (Lemma&#160;<a href="chap-counts.html#lem:linear-count">6.6</a>). The circuit of Mele, Eisert and Bittel without measurements&#160;<span class="cite">
+	[
+	<a href="chap-product.html#MEB26b" >4</a>
+	]
+</span> has this property (Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a> and Lemma&#160;<a href="chap-counts.html#lem:meb-linear">6.9</a>). We also proved this last step in Lean, but the proof is not in this repository yet, as we explain after Theorem&#160;<a href="chap-counts.html#thm:meb">6.7</a>. A circuit without measurements is a special case of a circuit with measurements, so the statement is the one of the manuscript. The proofs of both parts are in Chapter&#160;<a href="chap-counts.html">6</a>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:lower">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.15</span>
+    <span class="proposition_thmtitle">A linear count is necessary; Proposition 3 of the manuscript</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-setting.html#prop:lower">#</a>
+    
+    <a class="icon proof" href="chap-counts.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-setting.html#def:transform">Definition 2.7</a></li>
+          
+          <li><a href="chap-setting.html#def:measure">Definition 2.11</a></li>
+          
+          <li><a href="chap-counts.html#lem:three">Lemma 6.13</a></li>
+          
+          <li><a href="chap-counts.html#lem:untouched">Lemma 6.12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="docs/find.html?/find/#doc/Jacobi.lower_bound" class="lean_decl">Jacobi.lower_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(\alpha ,\beta {\gt}-1\) be real. There is an error \(\varepsilon _0{\gt}0\) that depends only on \(\alpha \) and \(\beta \) such that every circuit for \(V(\alpha ,\beta )\) with an error below \(\varepsilon _0\) has at least \(n/3\) gates. This also holds for circuits with measurements and for the error in diamond norm. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0001.html" title="About this blueprint"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint of the Lean proof of“Quantum Jacobi transforms from a constant number of Fourier transforms”"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-signal.html" title="A Jacobi polynomial is a wave"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+% The content of the blueprint, for the web version and for the pdf version.
+% The chapters follow the sections of the manuscript and its appendices; the constant factor (Section 3.3)
+% comes after the circuit (Section 4), because its proof uses the circuit.
+% The commands \uses in the chapters come from the Lean proofs (see blueprint/deps/README.md).
+
+\input{chapter/intro}
+\input{chapter/setting}
+\input{chapter/signal}
+\input{chapter/remainder}
+\input{chapter/circuit}
+\input{chapter/counts}
+\input{chapter/factor}
+\input{chapter/product}
+
+\begin{thebibliography}{9}
+
+\bibitem{Cop94} D.~Coppersmith, An approximate Fourier transform useful in quantum factoring, IBM Research Report RC19642 (1994); arXiv:quant-ph/0201067.
+
+\bibitem{CW00} R.~Cleve and J.~Watrous, Fast parallel circuits for the quantum Fourier transform, in \emph{Proceedings of the 41st Annual Symposium on Foundations of Computer Science (FOCS 2000)}, pp.~526--536 (2000); arXiv:quant-ph/0006004.
+
+\bibitem{MEB26} A.~A.~Mele, J.~Eisert, and L.~Bittel, Approximate quantum Fourier transform with linear gate complexity, arXiv:2612.35432 (2026).
+
+\bibitem{MEB26b} A.~A.~Mele, J.~Eisert, and L.~Bittel, Optimal approximate quantum Fourier transform, Hexagon preprint hexagon:2612.05861 (2026), \url{https://hexagonmath.org/2612.05861v2}. Lean proof: \url{https://github.com/AntMele/linear-qft}.
+
+\end{thebibliography}
