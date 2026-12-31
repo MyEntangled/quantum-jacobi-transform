@@ -8,3 +8,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Jacobi"
+# Our files do not use the module system of Lean, but they import Mathlib, which is designed for it.
+# With this option, the warnings of Lake about this are turned off, as in the libraries of Mathlib
+# that do not use the module system. The compiled files stay the same.
+allowNonModules = true
